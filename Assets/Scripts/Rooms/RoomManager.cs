@@ -1,6 +1,7 @@
 using System.Collections;
 using Mono.Cecil.Cil;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class RoomManager : MonoBehaviour
@@ -21,6 +22,7 @@ public class RoomManager : MonoBehaviour
         bunny = GameObject.FindGameObjectWithTag("Player");
         key = GameObject.FindGameObjectWithTag("Key");
         key.SetActive(false);
+        InstructionsCanvas.SetActive(false);
         //Only shown for first room
         StartCoroutine(ShowInitialInstructions());
         GetCurrentEnemies();
@@ -48,20 +50,27 @@ public class RoomManager : MonoBehaviour
         {
             //Show key sprite that would unlock the next room
             key.SetActive(true);
-            InstructionsCanvas.SetActive(true);
-            InstructionsCanvas.GetComponentInChildren<Text>().text = "Congratulations, you cleared your first room!! Pick the key, go to the next room and explore again";
+            //Show Congratulation final message in first room
+            if(SceneManager.GetActiveScene().buildIndex == 1)
+            {
+                InstructionsCanvas.SetActive(true);
+                InstructionsCanvas.GetComponentInChildren<Text>().text = "Congratulations, you cleared your first room!! Pick the key, go to the next room and explore again";
+            }
         }
     }
 
     //Only shown for first room
     private IEnumerator ShowInitialInstructions()
     {
-        InstructionsCanvas.SetActive(true);
-        InstructionsCanvas.GetComponentInChildren<Text>().text = "Hurry!! Defeat all the enemies to move to the next room. Press Z when an enemy is close";
-        yield return new WaitForSeconds(5);
-        InstructionsCanvas.GetComponentInChildren<Text>().text = "Make sure to open all the boxes for surprises!";
-        yield return new WaitForSeconds(5);
-        InstructionsCanvas.SetActive(false);
+        if(SceneManager.GetActiveScene().buildIndex == 1)
+        {
+            InstructionsCanvas.SetActive(true);
+            InstructionsCanvas.GetComponentInChildren<Text>().text = "Hurry!! Defeat all the enemies to move to the next room. Press Z when an enemy is close";
+            yield return new WaitForSeconds(5);
+            InstructionsCanvas.GetComponentInChildren<Text>().text = "Make sure to open all the boxes for surprises!";
+            yield return new WaitForSeconds(5);
+            InstructionsCanvas.SetActive(false);
+        }
     }
 
 }
