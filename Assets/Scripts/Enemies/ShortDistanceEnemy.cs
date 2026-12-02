@@ -93,4 +93,9 @@ public class ShortDistanceEnemy : Enemy
             player.DecreaseHealth(Time.deltaTime*1f);
         }
     }
+
+    protected void SetDestination(Vector3 destination)
+    {
+        agent.SetDestination(destination);
+    }
 }

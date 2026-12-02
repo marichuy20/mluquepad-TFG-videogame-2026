@@ -17,7 +17,7 @@ public class WolfEnemy : ShortDistanceEnemy
         StartCoroutine(Dead());
 
         //TODO: Enemy is placed right in front the player
-        agent.SetDestination(player.transform.position + new Vector3(0.8f, 0, 0));
+        SetDestination(player.transform.position + new Vector3(0.8f, 0, 0));
         //TODO: Change destination if player already has something in front of it
     }
 }
