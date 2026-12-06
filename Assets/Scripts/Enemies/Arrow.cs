@@ -11,6 +11,7 @@ public class Arrow : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        player = GameObject.FindGameObjectWithTag("Player");
         //Arrow is placed closed to parent
         this.transform.position = new Vector3(this.transform.parent.position.x,this.transform.parent.position.y,this.transform.parent.position.z);
         //Get Player current position

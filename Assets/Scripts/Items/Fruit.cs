@@ -9,10 +9,10 @@ public class Fruit : MonoBehaviour
         //TODO: Different fruits with different power ups or they have the same
         if(this.gameObject.tag == "Apple")
         {
-            powerUp = 30f;
+            powerUp = 10f;
         }else if(this.gameObject.tag == "Watermelon")
         {
-            powerUp = 50f;
+            powerUp = 20f;
         }
         
     }
