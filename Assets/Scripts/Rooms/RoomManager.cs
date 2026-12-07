@@ -1,5 +1,4 @@
 using System.Collections;
-using Mono.Cecil.Cil;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -14,15 +13,27 @@ public class RoomManager : MonoBehaviour
     public GameObject[] boxes;
     public GameObject key;
     public GameObject InstructionsCanvas;
+    private RoomDificulty roomDifficulty;
+    private RoomContentGenerator roomContentGenerator;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //TODO: Deattach bunny sprite from game object in UI
         bunny = GameObject.FindGameObjectWithTag("Player");
         key = GameObject.FindGameObjectWithTag("Key");
         key.SetActive(false);
         InstructionsCanvas.SetActive(false);
+
+        // Get current room difficulty settings after calculating difficulty index for specific room
+        roomDifficulty = this.gameObject.GetComponent<RoomDificulty>();
+        roomDifficulty.DifficultyIndex();
+        roomDifficulty.SetDifficulty();
+
+        // Generate room content based on the difficulty settings
+        roomContentGenerator = this.gameObject.GetComponent<RoomContentGenerator>();
+        roomContentGenerator.PositionBunnyPlayer(GameObject.FindGameObjectWithTag("Player"));
+        roomContentGenerator.GenerateRoomContent(roomDifficulty);
+        
         //Only shown for first room
         StartCoroutine(ShowInitialInstructions());
         GetCurrentEnemies();

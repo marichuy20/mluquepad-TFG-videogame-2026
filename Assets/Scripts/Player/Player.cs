@@ -17,6 +17,11 @@ public class Player : MonoBehaviour
     //Player has five lives - five hearts
     public GameObject[] heartsFills = new GameObject[5];
 
+    void Awake()
+    {
+        DontDestroyOnLoad(GameObject.FindGameObjectWithTag("PlayerGameObject"));
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -187,5 +192,5 @@ public class Player : MonoBehaviour
     public float GetHealth()
     {
         return health;
-    }
+    } 
 }

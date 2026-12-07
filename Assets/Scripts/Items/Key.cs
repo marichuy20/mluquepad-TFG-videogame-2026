@@ -20,7 +20,6 @@ public class Key : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             //When player collides with key, it's taken to the next room
-            Debug.Log("Touching Key");
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex+1);
             //TODO: Check error for LoadingScreenManager method
             //LoadingScreenManager.Instance.SwitchScene(3);

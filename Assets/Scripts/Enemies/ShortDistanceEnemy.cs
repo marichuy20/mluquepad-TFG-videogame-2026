@@ -3,6 +3,7 @@ using UnityEngine.AI;
 
 public class ShortDistanceEnemy : Enemy
 {
+    
     public NavMeshAgent agent;
     protected float x = 0;
     protected float y = 0;
@@ -22,6 +23,9 @@ public class ShortDistanceEnemy : Enemy
     protected override void init()
     {
         base.init();
+        //Reload agent to place in current Mesh
+        agent.enabled = false;
+        agent.enabled = true;
         agent.updateRotation = false;
         agent.updateUpAxis = false;
         x = agent.transform.position.x;
@@ -96,6 +100,7 @@ public class ShortDistanceEnemy : Enemy
 
     protected void SetDestination(Vector3 destination)
     {
+        //this.transform.position = Vector2.MoveTowards(this.transform.position, target, 3f * Time.deltaTime);
         agent.SetDestination(destination);
     }
 }

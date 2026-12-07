@@ -17,18 +17,17 @@ public class RoomDificulty : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        totalRooms = SceneManager.sceneCountInBuildSettings - 1;
-        currentRoomIndex = SceneManager.GetActiveScene().buildIndex;
-        DifficultyIndex(currentRoomIndex, totalRooms); 
-        SetDifficulty();
+
     }
 
-    private void DifficultyIndex(int currentRoomIndex, int totalRooms)
+    public void DifficultyIndex()
     {
+        totalRooms = SceneManager.sceneCountInBuildSettings - 1;
+        currentRoomIndex = SceneManager.GetActiveScene().buildIndex;
         difficultyIndex = (float)(currentRoomIndex - 1) / (float)(totalRooms - 1);
     }
 
-    private void SetDifficulty()
+    public void SetDifficulty()
     {
         // Set the difficulty parameters based on the difficulty index
         // Minimun of enemies is 3 to ensure player faces the three types of enemies in every room
@@ -37,11 +36,11 @@ public class RoomDificulty : MonoBehaviour
         
         // Minimun of boxes is 1 to ensure each room has at least one box.
         minBoxes = 1;
-        maxBoxes = Mathf.RoundToInt(Mathf.Lerp(2, 4, difficultyIndex));
+        maxBoxes = Mathf.RoundToInt(Mathf.Lerp(5, 3, difficultyIndex));
 
-        // Apples are always present in the room, but watermelons appear more frequently as the difficulty increases.
-        probApples = 1f;
-        probWatermelons = Mathf.Lerp(0f, 1f, difficultyIndex);
+        //
+        probApples = Mathf.Lerp(1.0f, 0.7f, difficultyIndex);
+        probWatermelons = Mathf.Lerp(0.0f, 1.0f, difficultyIndex);
 
         //TODO: Maybe it's not necessary?
         enemyCapacity = Mathf.RoundToInt(Mathf.Lerp(6, 15, difficultyIndex));

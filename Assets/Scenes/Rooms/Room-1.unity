@@ -2960,9 +2960,9 @@ GameObject:
   - component: {fileID: 103565012}
   - component: {fileID: 103565013}
   - component: {fileID: 103565014}
-  - component: {fileID: 103565015}
   - component: {fileID: 103565016}
   - component: {fileID: 103565017}
+  - component: {fileID: 103565018}
   m_Layer: 0
   m_Name: BurrowLayout
   m_TagString: Untagged
@@ -2986,8 +2986,6 @@ Transform:
   - {fileID: 263024845}
   - {fileID: 1811960297}
   - {fileID: 1364762059}
-  - {fileID: 1829822040}
-  - {fileID: 1437595495}
   - {fileID: 88531723}
   - {fileID: 851099102}
   - {fileID: 1739930575}
@@ -3102,25 +3100,6 @@ Grid:
   m_CellGap: {x: 0, y: 0, z: 0}
   m_CellLayout: 0
   m_CellSwizzle: 0
---- !u!114 &103565015
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 103565011}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f0657b43eef7bb04b88fc27070dcf774, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RoomManager
-  bunny: {fileID: 0}
-  wolfEnemies: []
-  owlEnemies: []
-  catEnemies: []
-  boxes: []
-  key: {fileID: 0}
-  InstructionsCanvas: {fileID: 1811960296}
 --- !u!114 &103565016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3158,6 +3137,25 @@ MonoBehaviour:
   EmptyBoxPrefab: {fileID: 1341444365075631353, guid: 75881dde97cf2b14a9b72e56eae76fa8, type: 3}
   AppleBoxPrefab: {fileID: 5859732756974455847, guid: 0f7b335e87a5a2e458a4daf0f7d35324, type: 3}
   WatermelonBoxPrefab: {fileID: 1095990612772547252, guid: f1abdacde09faf54fa1820b5e41c98cd, type: 3}
+--- !u!114 &103565018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 103565011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0657b43eef7bb04b88fc27070dcf774, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomManager
+  bunny: {fileID: 0}
+  wolfEnemies: []
+  owlEnemies: []
+  catEnemies: []
+  boxes: []
+  key: {fileID: 0}
+  InstructionsCanvas: {fileID: 1811960296}
 --- !u!1 &114280136
 GameObject:
   m_ObjectHideFlags: 0
@@ -3408,7 +3406,7 @@ Transform:
   m_GameObject: {fileID: 322371811}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.99, y: -0.61, z: 0}
+  m_LocalPosition: {x: -7.33, y: 0.04, z: 0}
   m_LocalScale: {x: 8.633074, y: 5.7800517, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5898,7 +5896,7 @@ MonoBehaviour:
   m_BuildHeightMesh: 0
   m_MinRegionArea: 0
   m_HideEditorLogs: 0
-  m_NavMeshData: {fileID: 23800000, guid: 5ab5cf56b10a2b249a793f6e11106f97, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 9f24634ddcd68e440a2d0c17b849fabf, type: 2}
 --- !u!4 &1437595495
 Transform:
   m_ObjectHideFlags: 0
@@ -5907,12 +5905,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1437595492}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: -0, z: 0, w: 0.7071068}
+  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 103565012}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1473979213
 GameObject:
@@ -6216,7 +6214,7 @@ GameObject:
   - component: {fileID: 1829822040}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: PlayerGameObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6230,13 +6228,13 @@ Transform:
   m_GameObject: {fileID: 1829822039}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.65, y: 0.28397, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 322371812}
   - {fileID: 1229164351}
-  m_Father: {fileID: 103565012}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2006573409
 GameObject:
@@ -6852,6 +6850,8 @@ MonoBehaviour:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 1437595495}
+  - {fileID: 1829822040}
   - {fileID: 2100493145}
   - {fileID: 103565012}
   - {fileID: 1473979216}

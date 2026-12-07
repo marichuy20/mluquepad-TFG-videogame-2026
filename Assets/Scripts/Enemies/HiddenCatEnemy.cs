@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class HiddenCatClone : ShortDistanceEnemy
+public class HiddenCatEnemy : ShortDistanceEnemy
 {
     private bool isHidden = true;
 

@@ -13,6 +13,8 @@ TagManager:
   - Owl
   - Key
   - Box
+  - PlayerGameObject
+  - NavMesh
   layers:
   - Default
   - TransparentFX
