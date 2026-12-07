@@ -31,14 +31,14 @@ public class RoomDificulty : MonoBehaviour
     {
         // Set the difficulty parameters based on the difficulty index
         // Minimun of enemies is 3 to ensure player faces the three types of enemies in every room
-        minEnemies = 3;
-        maxEnemies = Mathf.RoundToInt(Mathf.Lerp(3, 10, difficultyIndex));
+        minEnemies = Mathf.RoundToInt(Mathf.Lerp(3, 4, difficultyIndex));;
+        maxEnemies = Mathf.RoundToInt(Mathf.Lerp(3, 8, difficultyIndex));
         
         // Minimun of boxes is 1 to ensure each room has at least one box.
-        minBoxes = 1;
-        maxBoxes = Mathf.RoundToInt(Mathf.Lerp(5, 3, difficultyIndex));
+        minBoxes = Mathf.RoundToInt(Mathf.Lerp(3, 4, difficultyIndex));
+        maxBoxes = Mathf.RoundToInt(Mathf.Lerp(4, 3, difficultyIndex));
 
-        //
+        //Prob of apples is higher in the first rooms, while prob of watermelon increases with room number
         probApples = Mathf.Lerp(1.0f, 0.7f, difficultyIndex);
         probWatermelons = Mathf.Lerp(0.0f, 1.0f, difficultyIndex);
 

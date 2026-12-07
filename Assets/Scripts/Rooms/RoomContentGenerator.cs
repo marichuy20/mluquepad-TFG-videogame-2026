@@ -24,8 +24,7 @@ public class RoomContentGenerator : MonoBehaviour
         if(player != null)
         {
             // Position the player at the burrow entrace
-            Debug.Log("Positioning player at the burrow entrance.");
-            player.transform.position = new Vector3(-8.17f, -0.17f, 0);
+            player.transform.position = new Vector3(-9f, -0.17f, 0);
         }
     }
 
@@ -38,14 +37,7 @@ public class RoomContentGenerator : MonoBehaviour
         //Init Position generator class
         positionsGenerator = new PositionsGenerator();
 
-        // Is this type of generation good? Priority based.
-        // Generate enemies based on priority - order in the array: Wolf is first, then Owl, then Cat. 
-        for(int i = 0; i < numEnemies; i++)
-        {
-            Instantiate(enemiesPrefabs[i % enemiesPrefabs.Length], positionsGenerator.ObjectPosition(), Quaternion.identity);
-        }
-
-        // Generate boxes based on probability
+        // Generate boxes based on probability and placed them in available spawn zones
         for(int i = 0; i < numBoxes; i++)
         {
             if(roomDifficulty.probApples > 0f)
@@ -55,7 +47,7 @@ public class RoomContentGenerator : MonoBehaviour
                 if(randomValue <= roomDifficulty.probApples)
                 {
                     roomBoxes[i] = AppleBoxPrefab;
-                    Instantiate(AppleBoxPrefab, positionsGenerator.ObjectPosition(),Quaternion.identity);
+                    Instantiate(AppleBoxPrefab, positionsGenerator.SpawnPositionBox(),Quaternion.identity);
                     // Decrease significantly probability for next box
                     roomDifficulty.probApples = roomDifficulty.probApples - 0.5f;
                 }
@@ -68,7 +60,7 @@ public class RoomContentGenerator : MonoBehaviour
                 if(randomValue <= roomDifficulty.probWatermelons)
                 {
                     roomBoxes[i] = WatermelonBoxPrefab;
-                    Instantiate(WatermelonBoxPrefab,positionsGenerator.ObjectPosition(),Quaternion.identity);
+                    Instantiate(WatermelonBoxPrefab,positionsGenerator.SpawnPositionBox(),Quaternion.identity);
                     // Decrease significantly probability for next box
                     roomDifficulty.probWatermelons = roomDifficulty.probWatermelons - 0.5f;
                 }
@@ -77,7 +69,24 @@ public class RoomContentGenerator : MonoBehaviour
             if(roomBoxes[i] == null)
             {
                 roomBoxes[i] = EmptyBoxPrefab;
-                Instantiate(EmptyBoxPrefab,positionsGenerator.ObjectPosition(), Quaternion.identity);
+                Instantiate(EmptyBoxPrefab,positionsGenerator.SpawnPositionBox(), Quaternion.identity);
+            }
+        }
+
+        // Generate enemies based on priority - order in the array: Wolf is first, then Owl, then Cat. 
+        // TODO: Prioritise cat enemies because they are box
+        for(int i = 0; i < numEnemies; i++)
+        {
+            if(enemiesPrefabs[i % enemiesPrefabs.Length] == OwlEnemyPrefab)
+            {
+                Instantiate(enemiesPrefabs[i % enemiesPrefabs.Length], positionsGenerator.SpawnPositionLongDistanceEnemy(), Quaternion.identity);
+            }else if(enemiesPrefabs[i % enemiesPrefabs.Length] == CatEnemyPrefab)
+            {
+                Instantiate(enemiesPrefabs[i % enemiesPrefabs.Length], positionsGenerator.SpawnPositionBox(), Quaternion.identity);
+            }
+            else
+            {
+                Instantiate(enemiesPrefabs[i % enemiesPrefabs.Length], positionsGenerator.ObjectPosition(), Quaternion.identity);
             }
         }
     }

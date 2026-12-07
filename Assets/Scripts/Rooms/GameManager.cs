@@ -3,15 +3,14 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class RoomManager : MonoBehaviour
+public class GameManager : MonoBehaviour
 {
     //TODO: Turn private
-    public GameObject bunny;
-    public GameObject[] wolfEnemies;
-    public GameObject[] owlEnemies;
-    public GameObject[] catEnemies;
-    public GameObject[] boxes;
-    public GameObject key;
+    private GameObject[] wolfEnemies;
+    private GameObject[] owlEnemies;
+    private GameObject[] catEnemies;
+    private GameObject[] boxes;
+    private GameObject key;
     public GameObject InstructionsCanvas;
     private RoomDificulty roomDifficulty;
     private RoomContentGenerator roomContentGenerator;
@@ -19,7 +18,6 @@ public class RoomManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        bunny = GameObject.FindGameObjectWithTag("Player");
         key = GameObject.FindGameObjectWithTag("Key");
         key.SetActive(false);
         InstructionsCanvas.SetActive(false);
@@ -56,12 +54,12 @@ public class RoomManager : MonoBehaviour
 
     private void EnemiesControl()
     {
-        //TODO: Boxes too?
+        // Next room unlocks when all enemies are defeated
         if(wolfEnemies.Length == 0 && owlEnemies.Length == 0 && catEnemies.Length == 0 && boxes.Length == 0)
         {
             //Show key sprite that would unlock the next room
             key.SetActive(true);
-            //Show Congratulation final message in first room
+            //Show Congratulation final message only in first room
             if(SceneManager.GetActiveScene().buildIndex == 1)
             {
                 InstructionsCanvas.SetActive(true);

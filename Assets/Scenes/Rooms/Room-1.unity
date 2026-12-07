@@ -3149,12 +3149,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0657b43eef7bb04b88fc27070dcf774, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomManager
-  bunny: {fileID: 0}
-  wolfEnemies: []
-  owlEnemies: []
-  catEnemies: []
-  boxes: []
-  key: {fileID: 0}
   InstructionsCanvas: {fileID: 1811960296}
 --- !u!1 &114280136
 GameObject:
@@ -3406,7 +3400,7 @@ Transform:
   m_GameObject: {fileID: 322371811}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.33, y: 0.04, z: 0}
+  m_LocalPosition: {x: -9.07, y: -0.14, z: 0}
   m_LocalScale: {x: 8.633074, y: 5.7800517, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
