@@ -5,15 +5,15 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
-    //TODO: Turn private
     private GameObject[] wolfEnemies;
     private GameObject[] owlEnemies;
     private GameObject[] catEnemies;
     private GameObject[] boxes;
     private GameObject key;
-    public GameObject InstructionsCanvas;
     private RoomDificulty roomDifficulty;
     private RoomContentGenerator roomContentGenerator;
+    public GameObject InstructionsCanvas;
+    public GameObject predatorMessage;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -22,15 +22,12 @@ public class GameManager : MonoBehaviour
         key.SetActive(false);
         InstructionsCanvas.SetActive(false);
 
-        // Get current room difficulty settings after calculating difficulty index for specific room
-        roomDifficulty = this.gameObject.GetComponent<RoomDificulty>();
-        roomDifficulty.DifficultyIndex();
-        roomDifficulty.SetDifficulty();
+        // Create room difficulty
+        roomDifficulty = new RoomDificulty();
 
         // Generate room content based on the difficulty settings
         roomContentGenerator = this.gameObject.GetComponent<RoomContentGenerator>();
-        roomContentGenerator.PositionBunnyPlayer(GameObject.FindGameObjectWithTag("Player"));
-        roomContentGenerator.GenerateRoomContent(roomDifficulty);
+        roomContentGenerator.InitContentGeneration(GameObject.FindGameObjectWithTag("Player"), roomDifficulty);
         
         //Only shown for first room
         StartCoroutine(ShowInitialInstructions());
@@ -46,6 +43,7 @@ public class GameManager : MonoBehaviour
 
     private void GetCurrentEnemies()
     {
+        //TODO: Generalise?
         wolfEnemies = GameObject.FindGameObjectsWithTag("Wolf");
         catEnemies = GameObject.FindGameObjectsWithTag("Cat");
         owlEnemies = GameObject.FindGameObjectsWithTag("Owl");
@@ -54,17 +52,18 @@ public class GameManager : MonoBehaviour
 
     private void EnemiesControl()
     {
+        //TODO: Generalise?
         // Next room unlocks when all enemies are defeated
         if(wolfEnemies.Length == 0 && owlEnemies.Length == 0 && catEnemies.Length == 0 && boxes.Length == 0)
         {
-            //Show key sprite that would unlock the next room
-            key.SetActive(true);
-            //Show Congratulation final message only in first room
-            if(SceneManager.GetActiveScene().buildIndex == 1)
+            if(SceneManager.GetActiveScene().buildIndex < SceneManager.sceneCountInBuildSettings-1)
             {
-                InstructionsCanvas.SetActive(true);
-                InstructionsCanvas.GetComponentInChildren<Text>().text = "Congratulations, you cleared your first room!! Pick the key, go to the next room and explore again";
+                //Show key sprite that would unlock the next room
+                key.SetActive(true);
             }
+
+            //Show congratulation message in last room
+            CongratulationsMessage();
         }
     }
 
@@ -82,4 +81,20 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    // Only shown in last room
+    private void CongratulationsMessage()
+    {
+        //Show Congratulation final message only in first room
+        if(SceneManager.GetActiveScene().buildIndex == 1)
+        {
+            InstructionsCanvas.SetActive(true);
+            InstructionsCanvas.GetComponentInChildren<Text>().text = "Congratulations, you cleared your first room!! Pick the key, go to the next room and explore again";
+        }
+        //Show final congratulation message in last room
+        else if(SceneManager.GetActiveScene().buildIndex == SceneManager.sceneCountInBuildSettings-2)
+        {
+            InstructionsCanvas.SetActive(true);
+            InstructionsCanvas.GetComponentInChildren<Text>().text = "You beat the level and freed the rabbits from this burrow. But the adventure is not over";
+        }
+    }
 }

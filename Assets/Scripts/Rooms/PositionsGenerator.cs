@@ -17,6 +17,7 @@ public class PositionsGenerator
         positionsInventory = new List<Vector3>();
         spawnZonesX = new List<float>();
         spawnZonesY = new List<float>();
+        // Generate spawn areas for boxes and hidden enemies
         GenerateBoxSpwanAreas();
     }
 
@@ -94,6 +95,4 @@ public class PositionsGenerator
             aux = aux - 2.5f;
         }
     }
-
-    // TODO: No restriction for owl enemy
 }

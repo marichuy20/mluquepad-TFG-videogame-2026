@@ -1,4 +1,5 @@
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class RoomContentGenerator : MonoBehaviour
@@ -10,16 +11,19 @@ public class RoomContentGenerator : MonoBehaviour
     public GameObject AppleBoxPrefab;
     public GameObject WatermelonBoxPrefab;
     private GameObject[] roomBoxes;
+    private GameObject[] roomEnemies;
     private int numEnemies = 0;
     private int numBoxes = 0;
     private PositionsGenerator positionsGenerator;
+    private GameObject[] enemiesPrefabs;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void InitContentGeneration(GameObject player, RoomDificulty roomDifficulty)
     {
+        PositionPlayer(player);
+        GenerateRoomContent(roomDifficulty);
     }
 
-    public void PositionBunnyPlayer(GameObject player)
+    private void PositionPlayer(GameObject player)
     {
         if(player != null)
         {
@@ -28,14 +32,17 @@ public class RoomContentGenerator : MonoBehaviour
         }
     }
 
-    public void GenerateRoomContent(RoomDificulty roomDifficulty)
+    private void GenerateRoomContent(RoomDificulty roomDifficulty)
     {
-        GameObject[] enemiesPrefabs = new GameObject[] {WolfEnemyPrefab, OwlEnemyPrefab, CatEnemyPrefab};
+        //Init enemies prefab and Position generator class
+        enemiesPrefabs = new GameObject[] {CatEnemyPrefab,OwlEnemyPrefab,WolfEnemyPrefab};
+        positionsGenerator = new PositionsGenerator();
+        //Generate enemies range based on difficulty index
         numEnemies = Random.Range(roomDifficulty.minEnemies, roomDifficulty.maxEnemies + 1);
         numBoxes = Random.Range(roomDifficulty.minBoxes, roomDifficulty.maxBoxes + 1);
+        // Create array with final enemies and boxes of the room
+        roomEnemies = new GameObject[numEnemies];
         roomBoxes = new GameObject[numBoxes];
-        //Init Position generator class
-        positionsGenerator = new PositionsGenerator();
 
         // Generate boxes based on probability and placed them in available spawn zones
         for(int i = 0; i < numBoxes; i++)
@@ -48,12 +55,11 @@ public class RoomContentGenerator : MonoBehaviour
                 {
                     roomBoxes[i] = AppleBoxPrefab;
                     Instantiate(AppleBoxPrefab, positionsGenerator.SpawnPositionBox(),Quaternion.identity);
-                    // Decrease significantly probability for next box
-                    roomDifficulty.probApples = roomDifficulty.probApples - 0.5f;
+                    roomDifficulty.probApples -= 0.3f;
                 }
             }
 
-            if(roomDifficulty.probWatermelons > 0f && roomBoxes.Contains(WatermelonBoxPrefab) == false)
+            if(roomDifficulty.probWatermelons > 0f)
             {
                 //Generate random value between 0 and 1
                 float randomValue = Random.value;
@@ -61,11 +67,11 @@ public class RoomContentGenerator : MonoBehaviour
                 {
                     roomBoxes[i] = WatermelonBoxPrefab;
                     Instantiate(WatermelonBoxPrefab,positionsGenerator.SpawnPositionBox(),Quaternion.identity);
-                    // Decrease significantly probability for next box
-                    roomDifficulty.probWatermelons = roomDifficulty.probWatermelons - 0.5f;
+                    roomDifficulty.probWatermelons -= 0.3f;
                 }
             }
 
+            //If no full box was added, add empty box
             if(roomBoxes[i] == null)
             {
                 roomBoxes[i] = EmptyBoxPrefab;
@@ -73,20 +79,48 @@ public class RoomContentGenerator : MonoBehaviour
             }
         }
 
-        // Generate enemies based on priority - order in the array: Wolf is first, then Owl, then Cat. 
-        // TODO: Prioritise cat enemies because they are box
-        for(int i = 0; i < numEnemies; i++)
+        // Generate enemies based on priority - order in the prefab array: Cat, then Owl, then Wolf. 
+        for(int i = 0; i < roomEnemies.Length; i++)
         {
             if(enemiesPrefabs[i % enemiesPrefabs.Length] == OwlEnemyPrefab)
             {
-                Instantiate(enemiesPrefabs[i % enemiesPrefabs.Length], positionsGenerator.SpawnPositionLongDistanceEnemy(), Quaternion.identity);
+                roomEnemies[i] = OwlEnemyPrefab;
             }else if(enemiesPrefabs[i % enemiesPrefabs.Length] == CatEnemyPrefab)
             {
-                Instantiate(enemiesPrefabs[i % enemiesPrefabs.Length], positionsGenerator.SpawnPositionBox(), Quaternion.identity);
+                roomEnemies[i] = CatEnemyPrefab;
             }
             else
             {
-                Instantiate(enemiesPrefabs[i % enemiesPrefabs.Length], positionsGenerator.ObjectPosition(), Quaternion.identity);
+                roomEnemies[i] = WolfEnemyPrefab;
+            }
+        }
+
+        InstantiateAllEnemies();
+    }
+
+    //Enemies are instantiated in the order of the prefab array
+    //First, all the Cats enemies are generated
+    //Second, all the Olw enemies are generated
+    //Finally, all the Wolfs enemies are generated
+    private void InstantiateAllEnemies()
+    {
+        for(int x = 0; x < enemiesPrefabs.Length; x++)
+        {
+            for(int y = 0; y < roomEnemies.Length; y++)
+            {
+                if(enemiesPrefabs[x] == roomEnemies[y])
+                {
+                    if(roomEnemies[y] == CatEnemyPrefab)
+                    {
+                        Instantiate(CatEnemyPrefab, positionsGenerator.SpawnPositionBox(), Quaternion.identity);
+                    }else if(roomEnemies[y] == OwlEnemyPrefab)
+                    {
+                        Instantiate(OwlEnemyPrefab, positionsGenerator.SpawnPositionLongDistanceEnemy(), Quaternion.identity);
+                    }else if(roomEnemies[y] == WolfEnemyPrefab)
+                    {
+                        Instantiate(WolfEnemyPrefab, positionsGenerator.ObjectPosition(), Quaternion.identity);
+                    }
+                }
             }
         }
     }

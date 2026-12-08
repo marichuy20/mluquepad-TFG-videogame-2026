@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class RoomDificulty : MonoBehaviour
+public class RoomDificulty
 {
     private float difficultyIndex = 0.0f;
     private int totalRooms = 0;
@@ -14,32 +14,33 @@ public class RoomDificulty : MonoBehaviour
     public float probWatermelons = 0.0f;
     public int enemyCapacity = 0;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public RoomDificulty()
     {
-
+        // Calculate Dificulty Index and create difficulty params for current room
+        DifficultyIndex();
+        SetDifficulty();
     }
 
-    public void DifficultyIndex()
+    private void DifficultyIndex()
     {
         totalRooms = SceneManager.sceneCountInBuildSettings - 1;
         currentRoomIndex = SceneManager.GetActiveScene().buildIndex;
         difficultyIndex = (float)(currentRoomIndex - 1) / (float)(totalRooms - 1);
     }
 
-    public void SetDifficulty()
+    private void SetDifficulty()
     {
         // Set the difficulty parameters based on the difficulty index
         // Minimun of enemies is 3 to ensure player faces the three types of enemies in every room
-        minEnemies = Mathf.RoundToInt(Mathf.Lerp(3, 4, difficultyIndex));;
-        maxEnemies = Mathf.RoundToInt(Mathf.Lerp(3, 8, difficultyIndex));
+        minEnemies = Mathf.RoundToInt(Mathf.Lerp(4, 6, difficultyIndex));;
+        maxEnemies = Mathf.RoundToInt(Mathf.Lerp(5, 8, difficultyIndex));
         
         // Minimun of boxes is 1 to ensure each room has at least one box.
         minBoxes = Mathf.RoundToInt(Mathf.Lerp(3, 4, difficultyIndex));
         maxBoxes = Mathf.RoundToInt(Mathf.Lerp(4, 3, difficultyIndex));
 
         //Prob of apples is higher in the first rooms, while prob of watermelon increases with room number
-        probApples = Mathf.Lerp(1.0f, 0.7f, difficultyIndex);
+        probApples = Mathf.Lerp(1.0f, 0.0f, difficultyIndex);
         probWatermelons = Mathf.Lerp(0.0f, 1.0f, difficultyIndex);
 
         //TODO: Maybe it's not necessary?
