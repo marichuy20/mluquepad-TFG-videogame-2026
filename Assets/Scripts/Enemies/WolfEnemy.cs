@@ -5,19 +5,20 @@ public class WolfEnemy : ShortDistanceEnemy
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        base.init();
+        base.InitShortDistanceEnemy();
+        //Starting state
+        currentState = EnemyState.idle;
+        attackImpact = 1f;
     }
 
     // Update is called once per frame
     void Update()
     {
-        SetStates();
-        HarmPlayer();
-        UpdateHealthBar();
-        StartCoroutine(Dead());
+        //TODO: Wolf attack front of player
+        UpdateDestination(player.transform.position + new Vector3(1.0f, 0, 0));
 
-        //TODO: Enemy is placed right in front the player
-        SetDestination(player.transform.position + new Vector3(0.8f, 0, 0));
-        //TODO: Change destination if player already has something in front of it
+        StateSwitching();
+        UpdateAnimation();
+        UpdateHealthBar();
     }
 }

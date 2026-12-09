@@ -2028,6 +2028,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BurrowLayout
       objectReference: {fileID: 0}
+    - target: {fileID: 6016977414056469059, guid: c14ad46812499314e9ecb035525fdef8, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6475932858207374931, guid: c14ad46812499314e9ecb035525fdef8, type: 3}
       propertyPath: m_TileAssetArray.Array.data[8].m_Data
       value: 
@@ -2036,6 +2040,10 @@ PrefabInstance:
       propertyPath: m_TileSpriteArray.Array.data[10].m_Data
       value: 
       objectReference: {fileID: 9245163}
+    - target: {fileID: 7234154855252703111, guid: c14ad46812499314e9ecb035525fdef8, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

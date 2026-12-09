@@ -6,8 +6,16 @@ public class Arrow : MonoBehaviour
     private Vector3 target;
     private bool hitsPlayer;
     public GameObject player;
-    public GameObject owl;
 
+    void OnEnable()
+    {
+        //Arrow is placed closed to parent
+        this.transform.position = new Vector3(this.transform.parent.position.x,this.transform.parent.position.y,this.transform.parent.position.z);
+        //Get Player current position
+        target = player.transform.position;
+        //Arrow is pointing the direction of the player position
+        this.transform.right = player.transform.position - this.transform.position;
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -23,15 +31,9 @@ public class Arrow : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(owl.GetComponent<OwlEnemy>().isAttacking)
-        {
-            ShootArrow();
-            HarmPlayer();
-            ResetArrow();
-        }else if(!owl.GetComponent<OwlEnemy>().isAttacking)
-        {
-            //TODO
-        }
+        ShootArrow();
+        HarmPlayer();
+        ResetArrow();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

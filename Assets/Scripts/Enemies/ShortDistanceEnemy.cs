@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -8,21 +9,11 @@ public class ShortDistanceEnemy : Enemy
     protected float x = 0;
     protected float y = 0;
     protected bool isCloseToPlayer = false;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected float attackImpact = 0f;
+    
+    public void InitShortDistanceEnemy()
     {
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-    protected override void init()
-    {
-        base.init();
+        base.Init();
         //Reload agent to place in current Mesh
         agent.enabled = false;
         agent.enabled = true;
@@ -32,42 +23,28 @@ public class ShortDistanceEnemy : Enemy
         y = agent.transform.position.y;
     }
 
-    protected void SetStates()
+    protected void UpdateAnimation()
     {
-        //TODO: Make sure enemy is facing player - Different enemies have different ways of facing
-        //Wolf - attacks in front - left?
-        //Cat - attacks in the back - right?
+        enemyAnimator.SetBool("isMoving", currentState == EnemyState.walk);
+        enemyAnimator.SetBool("isDead", currentState == EnemyState.dead);
+        enemyAnimator.SetBool("isAttacking", currentState == EnemyState.attack);
+        FlipSprite();
+    }
+
+    //Flip animation sprite based on character walking direction
+    //TODO: Improve character facing player when attacking
+    protected void FlipSprite()
+    {
         //Is moving left
         if(x > agent.transform.position.x)
         {
             this.gameObject.GetComponent<SpriteRenderer>().flipX = false;
-            enemyAnimator.SetBool("isMoving", true); 
         //Is moving right
         }else if (x < agent.transform.position.x)
         {
             this.gameObject.GetComponent<SpriteRenderer>().flipX = true;
-            enemyAnimator.SetBool("isMoving", true); 
-        //Is moving up
-        }else if(y < agent.transform.position.y && x == agent.transform.position.x)
-        {
-            enemyAnimator.SetBool("isMoving", true); 
-        //Is moving down
-        }else if(y > agent.transform.position.y && x == agent.transform.position.x)
-        {
-            enemyAnimator.SetBool("isMoving", true);    
-        }else if(y == agent.transform.position.y && x == agent.transform.position.x)
-        {
-            enemyAnimator.SetBool("isMoving", false);
-        }
-        
-        enemyAnimator.SetBool("isAttacking", !enemyAnimator.GetBool("isMoving"));
-
-        if(health <= 0f)
-        {
-            enemyAnimator.SetBool("isDead", true);
         }
 
-        //TODO: Check if this is the most efficient way
         x = agent.transform.position.x;
         y = agent.transform.position.y;
     }
@@ -88,19 +65,52 @@ public class ShortDistanceEnemy : Enemy
         }
     }
 
-    //TODO: Do all close distance enemies decrease the same ammount?
+    // Function implemented in Animation event when sword is swung
     protected void HarmPlayer()
     {
-        if(isCloseToPlayer && enemyAnimator.GetBool("isAttacking"))
+        if(isCloseToPlayer && currentState == EnemyState.attack)
         {
             //TODO: Check if param could be better
-            player.DecreaseHealth(Time.deltaTime*1f);
+            player.DecreaseHealth(attackImpact);
         }
     }
 
-    protected void SetDestination(Vector3 destination)
+    protected void UpdateDestination(Vector3 newTarget)
     {
-        //this.transform.position = Vector2.MoveTowards(this.transform.position, target, 3f * Time.deltaTime);
-        agent.SetDestination(destination);
+        agent.SetDestination(newTarget);
+    }
+
+    public override void UpdateIdle()
+    {
+       if(player != null)
+       {
+            currentState = EnemyState.walk;
+        }else if(health <= 0)
+        {
+            currentState = EnemyState.dead;
+        }
+    }
+
+    public override void UpdateWalk()
+    {
+        if(this.gameObject.transform.parent.position == agent.destination)
+        {
+            //Enemy start attacking when arrives to destination
+            currentState = EnemyState.attack;
+        }else if(health <= 0)
+        {
+            currentState = EnemyState.dead;
+        }
+    }
+
+    public override void UpdateAttack()
+    {
+        if(this.gameObject.transform.parent.position != agent.destination)
+        {
+            currentState = EnemyState.walk;
+        }else if(health <= 0)
+        {
+            currentState = EnemyState.dead;
+        }
     }
 }

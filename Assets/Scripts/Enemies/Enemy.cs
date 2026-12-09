@@ -1,38 +1,79 @@
-using System.Collections;
 using UnityEngine;
+
+public enum EnemyState
+{
+    idle,
+    hidden,
+    walk,
+    attack,
+    dead
+}
 
 public class Enemy : MonoBehaviour
 {
-    //TODO: Do all enemies have the same health levels?
     protected float health = 100f;
     protected Player player;
     protected Animator enemyAnimator;
+    public EnemyState currentState;
     public UnityEngine.UI.Image fillBar;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
 
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-    protected virtual void init()
+    public void Init()
     {
         enemyAnimator = GetComponent<Animator>();
         player = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
     }
 
-    protected IEnumerator Dead()
+    //All enemies have states in common
+    protected void StateSwitching()
+    {
+        switch(currentState)
+        {
+            case EnemyState.hidden:
+            UpdateHidden();
+            break;
+
+            case EnemyState.idle:
+            UpdateIdle();
+            break;
+
+            case EnemyState.walk:
+            UpdateWalk();
+            break;
+
+            case EnemyState.attack:
+            UpdateAttack();
+            break;
+
+            //Final state
+            case EnemyState.dead:
+            return;
+        }
+    }
+
+    //Functions will change based on enemies logic
+    public virtual void UpdateHidden()
+    {
+
+    }
+
+    public virtual void UpdateIdle()
+    {
+
+    }
+
+    public virtual void UpdateWalk()
+    {
+    }
+
+    public virtual void UpdateAttack()
+    {
+    }
+
+    // Function called in Animation using Animation event
+    protected void Dead()
     {
         if(health <= 0f)
         {
-            //Wait for death animation to finish
-            yield return new WaitForSeconds(enemyAnimator.GetCurrentAnimatorClipInfo(0).Length * 1.5f);
             Destroy(this.transform.parent.gameObject);
         }
     }
@@ -47,7 +88,7 @@ public class Enemy : MonoBehaviour
 
     public void DecreaseHealth(float impact)
     {
-        if(health >=0 )
+        if(health >=0)
         {
            health -= impact; 
         }
