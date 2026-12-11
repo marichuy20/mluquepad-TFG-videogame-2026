@@ -19,7 +19,7 @@ public class HiddenCatEnemy : ShortDistanceEnemy
     {
         if(currentState != EnemyState.hidden && agent.enabled == true)
         {
-            UpdateDestination(player.transform.position + new Vector3(-1.0f, 0, 0));
+            EnemyPositioning();
         }
 
         ShowCat();
@@ -32,14 +32,14 @@ public class HiddenCatEnemy : ShortDistanceEnemy
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            //Cat appears en becomes a Short Distance enemy
-            currentState = EnemyState.walk;
+            //Cat changes state when player gets closer
+            currentState = EnemyState.idle;
         }
     }
 
     private void ShowCat()
     {
-        if(currentState == EnemyState.walk)
+        if(currentState == EnemyState.idle)
         {
             // Enable the Animator component of the cat GameObject 
             //And play the cat peeking animation

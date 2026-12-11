@@ -9,6 +9,7 @@ public class Arrow : MonoBehaviour
 
     void OnEnable()
     {
+        player = GameObject.FindGameObjectWithTag("Player");
         //Arrow is placed closed to parent
         this.transform.position = new Vector3(this.transform.parent.position.x,this.transform.parent.position.y,this.transform.parent.position.z);
         //Get Player current position

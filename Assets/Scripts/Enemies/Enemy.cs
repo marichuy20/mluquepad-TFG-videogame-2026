@@ -44,7 +44,7 @@ public class Enemy : MonoBehaviour
             UpdateAttack();
             break;
 
-            //Final state
+            //Final state: Dead event is played as Animation event
             case EnemyState.dead:
             return;
         }

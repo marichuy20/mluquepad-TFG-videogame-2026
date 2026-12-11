@@ -1,6 +1,7 @@
 using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class RoomContentGenerator : MonoBehaviour
 {
@@ -16,7 +17,7 @@ public class RoomContentGenerator : MonoBehaviour
     private int numBoxes = 0;
     private PositionsGenerator positionsGenerator;
     private GameObject[] enemiesPrefabs;
-
+    public Tilemap floor;
     public void InitContentGeneration(GameObject player, RoomDificulty roomDifficulty)
     {
         PositionPlayer(player);
@@ -35,8 +36,8 @@ public class RoomContentGenerator : MonoBehaviour
     private void GenerateRoomContent(RoomDificulty roomDifficulty)
     {
         //Init enemies prefab and Position generator class
-        enemiesPrefabs = new GameObject[] {CatEnemyPrefab,OwlEnemyPrefab,WolfEnemyPrefab};
-        positionsGenerator = new PositionsGenerator();
+        enemiesPrefabs = new GameObject[] {OwlEnemyPrefab,CatEnemyPrefab,WolfEnemyPrefab};
+        positionsGenerator = new PositionsGenerator(floor);
         //Generate enemies range based on difficulty index
         numEnemies = Random.Range(roomDifficulty.minEnemies, roomDifficulty.maxEnemies + 1);
         numBoxes = Random.Range(roomDifficulty.minBoxes, roomDifficulty.maxBoxes + 1);
@@ -54,7 +55,7 @@ public class RoomContentGenerator : MonoBehaviour
                 if(randomValue <= roomDifficulty.probApples)
                 {
                     roomBoxes[i] = AppleBoxPrefab;
-                    Instantiate(AppleBoxPrefab, positionsGenerator.SpawnPositionBox(),Quaternion.identity);
+                    Instantiate(AppleBoxPrefab, positionsGenerator.SpawnPosition(),Quaternion.identity);
                     roomDifficulty.probApples -= 0.3f;
                 }
             }
@@ -66,7 +67,7 @@ public class RoomContentGenerator : MonoBehaviour
                 if(randomValue <= roomDifficulty.probWatermelons)
                 {
                     roomBoxes[i] = WatermelonBoxPrefab;
-                    Instantiate(WatermelonBoxPrefab,positionsGenerator.SpawnPositionBox(),Quaternion.identity);
+                    Instantiate(WatermelonBoxPrefab,positionsGenerator.SpawnPosition(),Quaternion.identity);
                     roomDifficulty.probWatermelons -= 0.3f;
                 }
             }
@@ -75,7 +76,7 @@ public class RoomContentGenerator : MonoBehaviour
             if(roomBoxes[i] == null)
             {
                 roomBoxes[i] = EmptyBoxPrefab;
-                Instantiate(EmptyBoxPrefab,positionsGenerator.SpawnPositionBox(), Quaternion.identity);
+                Instantiate(EmptyBoxPrefab,positionsGenerator.SpawnPosition(), Quaternion.identity);
             }
         }
 
@@ -98,9 +99,9 @@ public class RoomContentGenerator : MonoBehaviour
         InstantiateAllEnemies();
     }
 
-    //Enemies are instantiated in the order of the prefab array
-    //First, all the Cats enemies are generated
-    //Second, all the Olw enemies are generated
+    //Enemies are instantiated based on priority, in the order of prefab array
+    //First, all the Owl enemies are generated
+    //Second, all the Cat enemies are generated
     //Finally, all the Wolfs enemies are generated
     private void InstantiateAllEnemies()
     {
@@ -112,13 +113,13 @@ public class RoomContentGenerator : MonoBehaviour
                 {
                     if(roomEnemies[y] == CatEnemyPrefab)
                     {
-                        Instantiate(CatEnemyPrefab, positionsGenerator.SpawnPositionBox(), Quaternion.identity);
+                        Instantiate(CatEnemyPrefab, positionsGenerator.SpawnPosition(), Quaternion.identity);
                     }else if(roomEnemies[y] == OwlEnemyPrefab)
                     {
                         Instantiate(OwlEnemyPrefab, positionsGenerator.SpawnPositionLongDistanceEnemy(), Quaternion.identity);
                     }else if(roomEnemies[y] == WolfEnemyPrefab)
                     {
-                        Instantiate(WolfEnemyPrefab, positionsGenerator.ObjectPosition(), Quaternion.identity);
+                        Instantiate(WolfEnemyPrefab, positionsGenerator.SpawnPosition(), Quaternion.identity);
                     }
                 }
             }

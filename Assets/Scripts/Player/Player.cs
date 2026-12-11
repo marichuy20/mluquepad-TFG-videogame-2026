@@ -2,9 +2,18 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+public enum PlayerState
+{
+    idle,
+    hidden,
+    walk,
+    attack,
+    dead
+}
 //TODO: Create caracter class and add dead(), health, animator...
 public class Player : MonoBehaviour
 {
+    public PlayerState currentState;
     private float speed = 3f;
     private float maxHealth = 100f;
     private float health = 100f;
@@ -16,15 +25,14 @@ public class Player : MonoBehaviour
     public GameObject gameOverMessage;
     //Player has five lives - five hearts
     public GameObject[] heartsFills = new GameObject[5];
-
-    void Awake()
-    {
-        DontDestroyOnLoad(GameObject.FindGameObjectWithTag("PlayerGameObject"));
-    }
+    public bool isAttackedByFront = false;
+    public bool isAttackedByBehind = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        DontDestroyOnLoad(GameObject.FindGameObjectWithTag("PlayerGameObject"));
+        currentState = PlayerState.idle;
         health = maxHealth;
         gameOverMessage.SetActive(false);
         rb = GetComponent<Rigidbody2D>();
@@ -36,43 +44,89 @@ public class Player : MonoBehaviour
     {
         rb.linearVelocity = movement * speed;
         
-        SetStates();
+        StateSwitching();
+        FlipSprite();
+        UpdateAnimation();
         HarmEnemy();
         UpdateHealthBar();
-        StartCoroutine(Die());
     }
 
-    private void SetStates()
+    protected void StateSwitching()
     {
-        //TODO: Can it be improved more? Too many ifs?
-        //Is moving left - rotate sprite x
-        if(movement.x < 0 && movement.y == 0)
+        switch(currentState)
+        {
+            case PlayerState.idle:
+            UpdateIdle();
+            break;
+
+            case PlayerState.walk:
+            UpdateWalk();
+            break;
+
+            case PlayerState.attack:
+            UpdateAttack();
+            break;
+
+            //Final state: Dead event is played as Animation event
+            case PlayerState.dead:
+            return;
+        }
+    }
+
+    private void UpdateIdle()
+    {
+        if(movement.x > 0 || movement.y > 0 || movement.x < 0 || movement.y < 0)
+        {
+            currentState = PlayerState.walk;
+        }else if(Input.GetKeyDown(KeyCode.Z))
+        {
+            Debug.Log("ATTACK");
+            currentState = PlayerState.attack;
+            mainHeroAnimator.SetTrigger("isAttacking");
+        }else if(health <= 0f)
+        {
+            currentState = PlayerState.dead;
+        }
+    }
+
+    private void UpdateWalk()
+    {
+        if(movement.x == 0 && movement.y == 0)
+        {
+            currentState = PlayerState.idle;
+        }else if(health <= 0f)
+        {
+            currentState = PlayerState.dead;
+        }
+    }
+
+    private void UpdateAttack()
+    {
+        if(!Input.GetKeyDown(KeyCode.Z))
+        {
+            currentState = PlayerState.idle;
+        }else if(health <= 0f)
+        {
+            currentState = PlayerState.dead;
+        }
+    }
+
+    private void FlipSprite()
+    {
+       if(movement.x < 0 && movement.y == 0)
         {
             this.gameObject.GetComponent<SpriteRenderer>().flipX = true;
-            mainHeroAnimator.SetBool("isMoving", true);
         // Is moving left - rotate sprite x   
         }else if(movement.x > 0 && movement.y == 0)
         {
             this.gameObject.GetComponent<SpriteRenderer>().flipX = false;
-            mainHeroAnimator.SetBool("isMoving", true);
-        //Is not moving
-        }else if(movement == Vector2.zero)
-        {
-            mainHeroAnimator.SetBool("isMoving", false);
-        //Is moving up
-        }else if(movement.x == 0 && movement.y > 0)
-        {
-            mainHeroAnimator.SetBool("isMoving", true);
-        //Is moving down
-        }else if(movement.x == 0 && movement.y < 0)
-        {
-            mainHeroAnimator.SetBool("isMoving", true);
-        }
+        } 
+    }
 
-        if (Input.GetKeyDown(KeyCode.Z) && movement == Vector2.zero)
-        {
-            mainHeroAnimator.SetTrigger("isAttacking");
-        }
+    private void UpdateAnimation()
+    {
+        mainHeroAnimator.SetBool("isMoving", currentState==PlayerState.walk);
+        mainHeroAnimator.SetBool("isDead", currentState==PlayerState.dead);
     }
 
     public void Move(InputAction.CallbackContext context)
@@ -101,7 +155,7 @@ public class Player : MonoBehaviour
 
     private void HarmEnemy()
     {
-        if(isCloseToEnemy && mainHeroAnimator.GetBool("isAttacking"))
+        if(isCloseToEnemy && currentState == PlayerState.attack)
         {
             //TODO: Check if param is correct
             closerEnemy.DecreaseHealth(5);
@@ -161,13 +215,11 @@ public class Player : MonoBehaviour
         }
     }
 
-    public IEnumerator Die()
+    public void Die()
     {
-        if(health <= 0f && !gameOverMessage.gameObject.activeSelf)
+        if(currentState == PlayerState.dead && !gameOverMessage.gameObject.activeSelf)
         {
-            mainHeroAnimator.SetBool("isDead", true);
-            //Give time for the bunny_die animation to finish
-            yield return new WaitForSeconds(2);
+            //Destroy(this.gameObject);
             gameOverMessage.SetActive(true);
         }
     }
@@ -186,6 +238,9 @@ public class Player : MonoBehaviour
         if(health >= 0f)
         {
             health -= impact;
+        }else if (health <= 0)
+        {
+            currentState = PlayerState.dead;
         }
     }
 

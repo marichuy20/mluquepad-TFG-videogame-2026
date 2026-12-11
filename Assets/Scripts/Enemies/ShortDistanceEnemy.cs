@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -10,6 +9,7 @@ public class ShortDistanceEnemy : Enemy
     protected float y = 0;
     protected bool isCloseToPlayer = false;
     protected float attackImpact = 0f;
+    public Vector3 target = new Vector3(0f,0f,0f);
     
     public void InitShortDistanceEnemy()
     {
@@ -21,6 +21,27 @@ public class ShortDistanceEnemy : Enemy
         agent.updateUpAxis = false;
         x = agent.transform.position.x;
         y = agent.transform.position.y;
+    }
+
+    protected void EnemyPositioning()
+    {
+        if(agent.enabled == true)
+        {
+            if (!player.isAttackedByFront && target == new Vector3(0f,0f,0f))
+            {
+                target = new Vector3(1.0f, 0, 0);
+                player.isAttackedByFront = true;
+            }else if(!player.isAttackedByBehind && target == new Vector3(0f,0f,0f))
+            {
+                target = new Vector3(-1.0f, 0, 0);
+                player.isAttackedByBehind = true;
+            }
+
+            if(target != new Vector3(0f,0f,0f))
+            {
+                UpdateDestination(player.transform.position+target);
+            }
+        }
     }
 
     protected void UpdateAnimation()
@@ -82,11 +103,12 @@ public class ShortDistanceEnemy : Enemy
 
     public override void UpdateIdle()
     {
-       if(player != null)
+       if(target != new Vector3(0f,0f,0f))
        {
             currentState = EnemyState.walk;
         }else if(health <= 0)
         {
+            UpdatePlayerAvailableAttackZones();
             currentState = EnemyState.dead;
         }
     }
@@ -99,6 +121,7 @@ public class ShortDistanceEnemy : Enemy
             currentState = EnemyState.attack;
         }else if(health <= 0)
         {
+            UpdatePlayerAvailableAttackZones();
             currentState = EnemyState.dead;
         }
     }
@@ -110,7 +133,20 @@ public class ShortDistanceEnemy : Enemy
             currentState = EnemyState.walk;
         }else if(health <= 0)
         {
+            UpdatePlayerAvailableAttackZones();
             currentState = EnemyState.dead;
+        }
+    }
+
+    //Update player zone when enemy is defeated
+    private void UpdatePlayerAvailableAttackZones()
+    {
+        if(target == new Vector3(1.0f, 0f, 0f))
+        {
+            player.isAttackedByFront = false;
+        }else if(target == new Vector3(-1.0f, 0f, 0f))
+        {
+            player.isAttackedByBehind = false;
         }
     }
 }

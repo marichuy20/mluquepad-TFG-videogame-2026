@@ -8,15 +8,14 @@ public class WolfEnemy : ShortDistanceEnemy
         base.InitShortDistanceEnemy();
         //Starting state
         currentState = EnemyState.idle;
-        attackImpact = 1f;
+        attackImpact = 5f;
     }
 
     // Update is called once per frame
     void Update()
     {
         //TODO: Wolf attack front of player
-        UpdateDestination(player.transform.position + new Vector3(1.0f, 0, 0));
-
+        EnemyPositioning();
         StateSwitching();
         UpdateAnimation();
         UpdateHealthBar();
