@@ -60,7 +60,7 @@ public class Arrow : MonoBehaviour
     {
         //TODO: When player is too close, not shoot?
         //Arrow is directed to the player position
-        this.transform.position = Vector2.MoveTowards(this.transform.position, target, 3f * Time.deltaTime);
+        this.transform.position = Vector2.MoveTowards(this.transform.position, target, 4.5f * Time.deltaTime);
     }
 
     private void ResetArrow()

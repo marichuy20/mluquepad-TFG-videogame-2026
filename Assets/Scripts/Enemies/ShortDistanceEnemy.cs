@@ -138,6 +138,11 @@ public class ShortDistanceEnemy : Enemy
         }
     }
 
+    public override void UpdateDead()
+    {
+        agent.enabled = false;
+    }
+
     //Update player zone when enemy is defeated
     private void UpdatePlayerAvailableAttackZones()
     {

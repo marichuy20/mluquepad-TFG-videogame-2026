@@ -31,9 +31,12 @@ public class Player : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        gameOverMessage = GameObject.FindGameObjectWithTag("Game Over Canvas");
         DontDestroyOnLoad(GameObject.FindGameObjectWithTag("PlayerGameObject"));
+        DontDestroyOnLoad(gameOverMessage);
         currentState = PlayerState.idle;
         health = maxHealth;
+        gameOverMessage = GameObject.FindGameObjectWithTag("Game Over Canvas");
         gameOverMessage.SetActive(false);
         rb = GetComponent<Rigidbody2D>();
         mainHeroAnimator = GetComponent<Animator>();
@@ -80,7 +83,7 @@ public class Player : MonoBehaviour
             currentState = PlayerState.walk;
         }else if(Input.GetKeyDown(KeyCode.Z))
         {
-            Debug.Log("ATTACK");
+            //Player can only attack when being in idle state
             currentState = PlayerState.attack;
             mainHeroAnimator.SetTrigger("isAttacking");
         }else if(health <= 0f)
@@ -158,7 +161,7 @@ public class Player : MonoBehaviour
         if(isCloseToEnemy && currentState == PlayerState.attack)
         {
             //TODO: Check if param is correct
-            closerEnemy.DecreaseHealth(5);
+            closerEnemy.DecreaseHealth(10f);
         }
     }
 

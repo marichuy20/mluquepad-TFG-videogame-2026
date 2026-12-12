@@ -46,6 +46,7 @@ public class Enemy : MonoBehaviour
 
             //Final state: Dead event is played as Animation event
             case EnemyState.dead:
+            UpdateDead();
             return;
         }
     }
@@ -66,6 +67,10 @@ public class Enemy : MonoBehaviour
     }
 
     public virtual void UpdateAttack()
+    {
+    }
+
+    public virtual void UpdateDead()
     {
     }
 

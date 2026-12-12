@@ -11,7 +11,7 @@ public class HiddenCatEnemy : ShortDistanceEnemy
         //Initial state
         currentState = EnemyState.hidden;
         this.gameObject.SetActive(true);
-        attackImpact = 0.5f;
+        attackImpact = 1.5f;
     }
 
     // Update is called once per frame

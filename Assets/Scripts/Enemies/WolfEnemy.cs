@@ -8,7 +8,7 @@ public class WolfEnemy : ShortDistanceEnemy
         base.InitShortDistanceEnemy();
         //Starting state
         currentState = EnemyState.idle;
-        attackImpact = 5f;
+        attackImpact = 1.0f;
     }
 
     // Update is called once per frame
