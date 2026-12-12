@@ -36,13 +36,13 @@ public class RoomContentGenerator : MonoBehaviour
     private void GenerateRoomContent(RoomDificulty roomDifficulty)
     {
         //Init enemies prefab and Position generator class
+        //TODO: Is there a way to automate prioritise the Long Distance enemy?
         enemiesPrefabs = new GameObject[] {OwlEnemyPrefab,CatEnemyPrefab,WolfEnemyPrefab};
         positionsGenerator = new PositionsGenerator(floor);
-        //Generate enemies range based on difficulty index
-        numEnemies = Random.Range(roomDifficulty.minEnemies, roomDifficulty.maxEnemies + 1);
+        //Generate boxes num based on difficulty index
         numBoxes = Random.Range(roomDifficulty.minBoxes, roomDifficulty.maxBoxes + 1);
         // Create array with final enemies and boxes of the room
-        roomEnemies = new GameObject[numEnemies];
+        roomEnemies = new GameObject[roomDifficulty.numEnemies];
         roomBoxes = new GameObject[numBoxes];
 
         // Generate boxes based on probability and placed them in available spawn zones

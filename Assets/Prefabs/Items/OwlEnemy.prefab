@@ -24,7 +24,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 275977762051498658}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 6.41, y: 1.7702, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -139,7 +139,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 6.9407, y: 5.6139, z: 1}
+  m_LocalScale: {x: 8, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6384719728682161178}
@@ -267,8 +267,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a1be80d0f2573042bfb95ca5ecac5b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OwlEnemy
+  currentState: 0
   fillBar: {fileID: 1118958073790998189}
-  isAttacking: 0
 --- !u!58 &7773850754029395375
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -299,7 +299,7 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -589,7 +589,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OwlEnemy
   player: {fileID: 0}
-  owl: {fileID: 1211521157505373400}
 --- !u!1 &7473606219876045055
 GameObject:
   m_ObjectHideFlags: 0

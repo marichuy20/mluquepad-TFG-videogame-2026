@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MainCharacterInitialBehaviour: MonoBehaviour
 {
@@ -29,8 +30,7 @@ public class MainCharacterInitialBehaviour: MonoBehaviour
             if (mainHero.transform.position.x >= 10)
             {
                 heroRuns = false;
-                //SceneManager.LoadScene("BunnyBurrow");
-                LoadingScreenManager.Instance.SwitchScene(1);
+                SceneManager.LoadScene(1);
             }
         }
     }

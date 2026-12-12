@@ -38,14 +38,15 @@ public class Buttons : MonoBehaviour
 
     public void GoToMainMenu()
     {
-        LoadingScreenManager.Instance.SwitchScene(0);
-        //SceneManager.LoadScene("MainMenu");
+        //TODO: How to handle the Don't destroy On load elements
+        //TODO: Fix GAME OVER Canvas button when being in room != 1
+        SceneManager.LoadScene(0);
     }
 
     public void Restart()
     {
         Debug.Log("Game restart");
-        LoadingScreenManager.Instance.SwitchScene(1); //Room-1
+        SceneManager.LoadScene(1); //Room-1
         //TODO:
         //Restart condition: Bunny recovers health, but its taken to the
         //first room and all the progress is erased

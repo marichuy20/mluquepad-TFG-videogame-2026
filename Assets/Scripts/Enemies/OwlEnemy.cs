@@ -1,5 +1,6 @@
 using UnityEngine;
 
+//TODO: Improve colliders - zones of attack for the player
 public class OwlEnemy : Enemy
 {
     private Arrow arrow;
@@ -21,7 +22,7 @@ public class OwlEnemy : Enemy
         UpdateHealthBar();
     }
 
-    protected void OnTriggerEnter2D(Collider2D collision)
+    void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
@@ -30,7 +31,7 @@ public class OwlEnemy : Enemy
         }
     }
 
-    protected void OnTriggerExit2D(Collider2D collision)
+    void OnCollisionExit2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
@@ -62,5 +63,10 @@ public class OwlEnemy : Enemy
         {
             currentState = EnemyState.dead;
         }
+    }
+
+    public override void UpdateDead()
+    {
+        arrow.gameObject.SetActive(false);
     }
 }

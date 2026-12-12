@@ -17,8 +17,7 @@ public class Player : MonoBehaviour
     private float speed = 3f;
     private float maxHealth = 100f;
     private float health = 100f;
-    private bool isCloseToEnemy = false;
-    private Enemy closerEnemy;
+    private Enemy closerEnemy = null;
     private Rigidbody2D rb;
     private Vector2 movement;
     public Animator mainHeroAnimator;
@@ -119,10 +118,21 @@ public class Player : MonoBehaviour
        if(movement.x < 0 && movement.y == 0)
         {
             this.gameObject.GetComponent<SpriteRenderer>().flipX = true;
+            //Box Collider Offset has to be negative
+            if(this.gameObject.GetComponent<BoxCollider2D>().offset.x > 0)
+            {
+                this.gameObject.GetComponent<BoxCollider2D>().offset = new Vector2(-this.gameObject.GetComponent<BoxCollider2D>().offset.x,this.gameObject.GetComponent<BoxCollider2D>().offset.y);
+            }
+            
         // Is moving left - rotate sprite x   
         }else if(movement.x > 0 && movement.y == 0)
         {
             this.gameObject.GetComponent<SpriteRenderer>().flipX = false;
+            //Box Collider Ofset has to be positive
+            if(this.gameObject.GetComponent<BoxCollider2D>().offset.x < 0)
+            {
+                this.gameObject.GetComponent<BoxCollider2D>().offset = new Vector2(-this.gameObject.GetComponent<BoxCollider2D>().offset.x,this.gameObject.GetComponent<BoxCollider2D>().offset.y);
+            }
         } 
     }
 
@@ -137,28 +147,33 @@ public class Player : MonoBehaviour
         movement = context.ReadValue<Vector2>();
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    // //Detects collision with Box Collider
+    // void OnTriggerEnter2D(Collider2D collision)
+    // {
+    //     if (collision.gameObject.CompareTag("Enemy"))
+    //     {
+    //         closerEnemy = collision.gameObject.GetComponent<Enemy>();
+    //     }
+    // }
+
+    void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            //TODO: Improve when several enemies are close
-            isCloseToEnemy = true;
+            closerEnemy = null;
+        }
+    }
+
+    void OnTriggerStay2D(Collider2D collision)
+    {
+       if (collision.gameObject.CompareTag("Enemy"))
+        {
             closerEnemy = collision.gameObject.GetComponent<Enemy>();
-        }
+        } 
     }
-
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.gameObject.CompareTag("Enemy"))
-        {
-            //TODO: Improve when several enemies are close
-            isCloseToEnemy = false;
-        }
-    }
-
     private void HarmEnemy()
     {
-        if(isCloseToEnemy && currentState == PlayerState.attack)
+        if(closerEnemy != null && currentState == PlayerState.attack)
         {
             //TODO: Check if param is correct
             closerEnemy.DecreaseHealth(10f);

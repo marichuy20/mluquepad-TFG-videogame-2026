@@ -70,7 +70,8 @@ public class ShortDistanceEnemy : Enemy
         y = agent.transform.position.y;
     }
 
-    protected void OnTriggerEnter2D(Collider2D collision)
+    //Detects collision with Bunny body
+    void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
@@ -78,7 +79,8 @@ public class ShortDistanceEnemy : Enemy
         }
     }
 
-    protected void OnTriggerExit2D(Collider2D collision)
+    //Detects exit from collision
+    void OnCollisionExit2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
