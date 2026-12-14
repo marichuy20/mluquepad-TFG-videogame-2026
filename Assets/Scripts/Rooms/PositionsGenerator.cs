@@ -18,7 +18,7 @@ public class PositionsGenerator
         // Get floor x size and y size, with 0.2 gap
         xSpread = Mathf.Floor((-floor.CellToWorld(floor.cellBounds.min).x))-0.2f;
         ySpread = Mathf.Floor((-floor.CellToWorld(floor.cellBounds.min).y))-0.2f;
-        //Debug.Log("TILEMAP FLOOR BOUND: "+(xSpread)+", "+(ySpread));
+        Debug.Log("TILEMAP FLOOR BOUND: "+(xSpread)+", "+(ySpread));
         // TODO: Check if positions are being added correctly
         positionsInventory = new List<Vector3>();
         spawnZonesX = new List<float>();
@@ -73,13 +73,13 @@ public class PositionsGenerator
     private void GenerateBoxSpwanAreas()
     {
         float aux = xSpread;
-        //Debug.Log("SPAWN X GENERATION");
+        Debug.Log("SPAWN X GENERATION");
         // Horizontal gap bewteen spawn zones is 1.5f
         // These are generated until max horizontal space - 2.5 
         // to not generate spawn zone close to burrow entrace
         while(aux >= -xSpread+2.5)
         {
-            //Debug.Log("X: "+aux);
+            Debug.Log("X: "+aux);
             spawnZonesX.Add(aux);
             aux = aux - 2.5f;
         } 
@@ -87,10 +87,10 @@ public class PositionsGenerator
         // Vertical gap bewteen spawn zones is 1.5f
         // These are generated until max vertical space
         aux = ySpread;
-        //Debug.Log("SPAWN Y GENERATION");
+        Debug.Log("SPAWN Y GENERATION");
         while(aux >= -ySpread)
         {
-            //Debug.Log("Y: "+aux);
+            Debug.Log("Y: "+aux);
             spawnZonesY.Add(aux);
             aux = aux - 2.5f;
         }

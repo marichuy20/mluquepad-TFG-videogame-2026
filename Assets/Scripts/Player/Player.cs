@@ -58,15 +58,15 @@ public class Player : MonoBehaviour
         switch(currentState)
         {
             case PlayerState.idle:
-            UpdateIdle();
+            Idle();
             break;
 
             case PlayerState.walk:
-            UpdateWalk();
+            Walk();
             break;
 
             case PlayerState.attack:
-            UpdateAttack();
+            Attack();
             break;
 
             //Final state: Dead event is played as Animation event
@@ -75,7 +75,7 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void UpdateIdle()
+    private void Idle()
     {
         if(movement.x > 0 || movement.y > 0 || movement.x < 0 || movement.y < 0)
         {
@@ -91,7 +91,7 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void UpdateWalk()
+    private void Walk()
     {
         if(movement.x == 0 && movement.y == 0)
         {
@@ -102,7 +102,7 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void UpdateAttack()
+    private void Attack()
     {
         if(!Input.GetKeyDown(KeyCode.Z))
         {
@@ -118,6 +118,7 @@ public class Player : MonoBehaviour
        if(movement.x < 0 && movement.y == 0)
         {
             this.gameObject.GetComponent<SpriteRenderer>().flipX = true;
+            // Box collider is attacking front
             //Box Collider Offset has to be negative
             if(this.gameObject.GetComponent<BoxCollider2D>().offset.x > 0)
             {
@@ -146,15 +147,6 @@ public class Player : MonoBehaviour
     {
         movement = context.ReadValue<Vector2>();
     }
-
-    // //Detects collision with Box Collider
-    // void OnTriggerEnter2D(Collider2D collision)
-    // {
-    //     if (collision.gameObject.CompareTag("Enemy"))
-    //     {
-    //         closerEnemy = collision.gameObject.GetComponent<Enemy>();
-    //     }
-    // }
 
     void OnTriggerExit2D(Collider2D collision)
     {
@@ -233,6 +225,7 @@ public class Player : MonoBehaviour
         }
     }
 
+    //Function call in an Animation event
     public void Die()
     {
         if(currentState == PlayerState.dead && !gameOverMessage.gameObject.activeSelf)

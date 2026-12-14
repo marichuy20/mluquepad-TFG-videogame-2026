@@ -1,7 +1,7 @@
-using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using System.Collections.Generic;
+using System.Linq;
 
 public class RoomContentGenerator : MonoBehaviour
 {
@@ -11,15 +11,16 @@ public class RoomContentGenerator : MonoBehaviour
     public GameObject EmptyBoxPrefab;
     public GameObject AppleBoxPrefab;
     public GameObject WatermelonBoxPrefab;
+    private int[] enemiesCost;
     private GameObject[] roomBoxes;
-    private GameObject[] roomEnemies;
-    private int numEnemies = 0;
+    private List<GameObject> roomEnemies;
     private int numBoxes = 0;
     private PositionsGenerator positionsGenerator;
     private GameObject[] enemiesPrefabs;
     public Tilemap floor;
     public void InitContentGeneration(GameObject player, RoomDificulty roomDifficulty)
     {
+        GenerateEnemiesCost();
         PositionPlayer(player);
         GenerateRoomContent(roomDifficulty);
     }
@@ -33,16 +34,23 @@ public class RoomContentGenerator : MonoBehaviour
         }
     }
 
-    private void GenerateRoomContent(RoomDificulty roomDifficulty)
+    private void GenerateEnemiesCost()
     {
         //Init enemies prefab and Position generator class
-        //TODO: Is there a way to automate prioritise the Long Distance enemy?
-        enemiesPrefabs = new GameObject[] {OwlEnemyPrefab,CatEnemyPrefab,WolfEnemyPrefab};
+        //TODO: Is there a way to automate prioritise the Long Distance enemy? 
+        // And better way to create this array?
+
+        //Cost is the index of this array, plus 1
+        //Cost is get based on enemies attack impact (how much value they decrease of players health)
+        enemiesPrefabs = new GameObject[] {OwlEnemyPrefab,WolfEnemyPrefab,CatEnemyPrefab};
+    }
+
+    private void GenerateRoomContent(RoomDificulty roomDifficulty)
+    {
         positionsGenerator = new PositionsGenerator(floor);
         //Generate boxes num based on difficulty index
         numBoxes = Random.Range(roomDifficulty.minBoxes, roomDifficulty.maxBoxes + 1);
-        // Create array with final enemies and boxes of the room
-        roomEnemies = new GameObject[roomDifficulty.numEnemies];
+        // Create array with final num of boxes for the room
         roomBoxes = new GameObject[numBoxes];
 
         // Generate boxes based on probability and placed them in available spawn zones
@@ -56,7 +64,7 @@ public class RoomContentGenerator : MonoBehaviour
                 {
                     roomBoxes[i] = AppleBoxPrefab;
                     Instantiate(AppleBoxPrefab, positionsGenerator.SpawnPosition(),Quaternion.identity);
-                    roomDifficulty.probApples -= 0.3f;
+                    roomDifficulty.probApples -= 0.5f;
                 }
             }
 
@@ -68,7 +76,7 @@ public class RoomContentGenerator : MonoBehaviour
                 {
                     roomBoxes[i] = WatermelonBoxPrefab;
                     Instantiate(WatermelonBoxPrefab,positionsGenerator.SpawnPosition(),Quaternion.identity);
-                    roomDifficulty.probWatermelons -= 0.3f;
+                    roomDifficulty.probWatermelons -= 0.5f;
                 }
             }
 
@@ -80,46 +88,51 @@ public class RoomContentGenerator : MonoBehaviour
             }
         }
 
-        // Generate enemies based on priority - order in the prefab array: Cat, then Owl, then Wolf. 
-        for(int i = 0; i < roomEnemies.Length; i++)
+        // Generate enemies based enemy costs and room capacity
+        List<int> enemiesCost = new List<int>(){0};
+        // Debug.Log("ENEMY CAPACITY: "+roomDifficulty.enemyCapacity);
+        // Debug.Log("ENEMY SUM: "+enemiesCost.Sum());
+        // Debug.Log("PREFAB LENGT: "+enemiesPrefabs.Length);
+        while(enemiesCost.Sum() != roomDifficulty.enemyCapacity)
         {
-            if(enemiesPrefabs[i % enemiesPrefabs.Length] == OwlEnemyPrefab)
+            while(enemiesCost.Sum() < roomDifficulty.enemyCapacity)
             {
-                roomEnemies[i] = OwlEnemyPrefab;
-            }else if(enemiesPrefabs[i % enemiesPrefabs.Length] == CatEnemyPrefab)
-            {
-                roomEnemies[i] = CatEnemyPrefab;
+                int rndm = Random.Range(0,enemiesPrefabs.Length)+1;
+                //Debug.Log("RANDOM: "+rndm);
+                enemiesCost.Add(rndm);
             }
-            else
+
+            //Create new variation if enemies sum does not fill room capacity
+            if(enemiesCost.Sum() != roomDifficulty.enemyCapacity)
             {
-                roomEnemies[i] = WolfEnemyPrefab;
+                //Debug.Log("ARRAY EMPTYS");
+                enemiesCost = new List<int>(){0};
             }
         }
 
-        InstantiateAllEnemies();
+        InstantiateAllEnemies(enemiesCost);
     }
 
     //Enemies are instantiated based on priority, in the order of prefab array
-    //First, all the Owl enemies are generated
+    //First, all the Long Distane enemies are generated (Owl)
     //Second, all the Cat enemies are generated
     //Finally, all the Wolfs enemies are generated
-    private void InstantiateAllEnemies()
+    private void InstantiateAllEnemies(List<int> cost)
     {
         for(int x = 0; x < enemiesPrefabs.Length; x++)
         {
-            for(int y = 0; y < roomEnemies.Length; y++)
+            //Debug.Log("PREFAB:"+enemiesPrefabs[x]);
+            for(int y = 0; y < cost.ToArray().Length; y++)
             {
-                if(enemiesPrefabs[x] == roomEnemies[y])
+                //Debug.Log("ENEMIES LIST:"+cost.ToArray()[y]);
+                if(x+1 == cost.ToArray()[y])
                 {
-                    if(roomEnemies[y] == CatEnemyPrefab)
+                    if(enemiesPrefabs[x] == OwlEnemyPrefab)
                     {
-                        Instantiate(CatEnemyPrefab, positionsGenerator.SpawnPosition(), Quaternion.identity);
-                    }else if(roomEnemies[y] == OwlEnemyPrefab)
+                        Instantiate(enemiesPrefabs[x], positionsGenerator.SpawnPositionLongDistanceEnemy(), Quaternion.identity);
+                    }else
                     {
-                        Instantiate(OwlEnemyPrefab, positionsGenerator.SpawnPositionLongDistanceEnemy(), Quaternion.identity);
-                    }else if(roomEnemies[y] == WolfEnemyPrefab)
-                    {
-                        Instantiate(WolfEnemyPrefab, positionsGenerator.SpawnPosition(), Quaternion.identity);
+                        Instantiate(enemiesPrefabs[x], positionsGenerator.SpawnPosition(), Quaternion.identity);
                     }
                 }
             }

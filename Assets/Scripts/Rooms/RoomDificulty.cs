@@ -33,18 +33,20 @@ public class RoomDificulty
     {
         // Set the difficulty parameters based on the difficulty index
         // Minimun of enemies is 3 to ensure player faces the three types of enemies in every room
-        numEnemies = Mathf.RoundToInt(Mathf.Lerp(4, 4+(totalRooms-1), difficultyIndex));
+        //Maybe try removing RoundToInt()?
+        //numEnemies = Mathf.RoundToInt(Mathf.Lerp(4, 4+(totalRooms-1), difficultyIndex));
         
         // Minimun of boxes is 1 to ensure each room has at least one box.
         minBoxes = 2;
         maxBoxes = 3;
 
-        //Prob of apples is higher in the first rooms, while prob of watermelon increases with room number
-        probApples = Mathf.Lerp(1.0f, 0.5f, difficultyIndex);
+        //Prob of apples stay high to ensure health boosters in every room
+        //Watermelons are more rare items, the prob increases with the room
+        probApples = Mathf.Lerp(1.0f, 1.0f, difficultyIndex);
         probWatermelons = Mathf.Lerp(0.0f, 1.0f, difficultyIndex);
 
-        //TODO: Maybe it's not necessary?
-        enemyCapacity = Mathf.RoundToInt(Mathf.Lerp(6, 15, difficultyIndex));
+        //Enemy capacity for each room - it increases one quantity for each room
+        enemyCapacity = Mathf.RoundToInt(Mathf.Lerp(6, (6+(totalRooms-1))+4, difficultyIndex));
         Debug.Log($"Difficulty Index: {difficultyIndex}, Num Enemies: {numEnemies}, Min Boxes: {minBoxes}, Max Boxes: {maxBoxes}, Prob Apples: {probApples}, Prob Watermelons: {probWatermelons}, Enemy Capacity: {enemyCapacity}");
         //Debug.Log($"Difficulty Index: {difficultyIndex}, Min Enemies: {minEnemies}, Max Enemies: {maxEnemies}, Min Boxes: {minBoxes}, Max Boxes: {maxBoxes}, Prob Apples: {probApples}, Prob Watermelons: {probWatermelons}, Enemy Capacity: {enemyCapacity}");
     }

@@ -16,6 +16,7 @@ public class Enemy : MonoBehaviour
     protected Animator enemyAnimator;
     public EnemyState currentState;
     public UnityEngine.UI.Image fillBar;
+    public float attackImpact = 0f;
 
     public void Init()
     {
@@ -29,53 +30,53 @@ public class Enemy : MonoBehaviour
         switch(currentState)
         {
             case EnemyState.hidden:
-            UpdateHidden();
+            Hidden();
             break;
 
             case EnemyState.idle:
-            UpdateIdle();
+            Idle();
             break;
 
             case EnemyState.walk:
-            UpdateWalk();
+            Walk();
             break;
 
             case EnemyState.attack:
-            UpdateAttack();
+            Attack();
             break;
 
             //Final state: Dead event is played as Animation event
             case EnemyState.dead:
-            UpdateDead();
+            Dead();
             return;
         }
     }
 
     //Functions will change based on enemies logic
-    public virtual void UpdateHidden()
+    public virtual void Hidden()
     {
 
     }
 
-    public virtual void UpdateIdle()
+    public virtual void Idle()
     {
 
     }
 
-    public virtual void UpdateWalk()
+    public virtual void Walk()
     {
     }
 
-    public virtual void UpdateAttack()
+    public virtual void Attack()
     {
     }
 
-    public virtual void UpdateDead()
+    public virtual void Dead()
     {
     }
 
     // Function called in Animation using Animation event
-    protected void Dead()
+    protected void DestroyObject()
     {
         if(health <= 0f)
         {

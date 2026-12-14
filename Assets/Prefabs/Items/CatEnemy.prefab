@@ -339,7 +339,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.0106373355, y: -0.0038032755}
+  m_Offset: {x: -0.009075176, y: -0.0038032755}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -349,7 +349,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.15802784, y: 0.1909089}
+  m_Size: {x: 0.1923956, y: 0.1909089}
   m_EdgeRadius: 0
 --- !u!114 &5188545561266796635
 MonoBehaviour:
@@ -365,6 +365,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HiddenCatClone
   currentState: 0
   fillBar: {fileID: 2861351152809188910}
+  attackImpact: 0
   agent: {fileID: 501842560923292441}
   target: {x: 0, y: 0, z: 0}
 --- !u!58 &577479579889287442

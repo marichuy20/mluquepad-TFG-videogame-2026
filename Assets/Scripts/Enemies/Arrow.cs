@@ -43,16 +43,13 @@ public class Arrow : MonoBehaviour
         {
             hitsPlayer = true;
         }
-        //TODO: Arrow dissapears when it collides with a box or enemy? It
-        //does not reduce player health
     }
 
     private void HarmPlayer()
     {
         if(hitsPlayer)
         {
-            //TODO: Check if param could be better
-            player.GetComponent<Player>().DecreaseHealth(0.5f);
+            player.GetComponent<Player>().DecreaseHealth(GetComponentInParent<OwlEnemy>().attackImpact);
         }
     }
 

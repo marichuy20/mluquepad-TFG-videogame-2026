@@ -11,6 +11,7 @@ public class OwlEnemy : Enemy
         base.Init();
         //Initial state
         currentState = EnemyState.attack;
+        attackImpact = 0.5f;
         arrow = GetComponentInChildren<Arrow>();
     }
 
@@ -45,7 +46,7 @@ public class OwlEnemy : Enemy
         enemyAnimator.SetBool("isDead", currentState == EnemyState.dead);
         enemyAnimator.SetBool("isAttacking", currentState == EnemyState.attack);
     }
-    public override void UpdateIdle()
+    public override void Idle()
     {
         //Arrow attack is deactivated
         arrow.gameObject.SetActive(false);
@@ -55,7 +56,7 @@ public class OwlEnemy : Enemy
         }
     }
 
-    public override void UpdateAttack()
+    public override void Attack()
     {
         //Arrow attack is resumed
         arrow.gameObject.SetActive(true);
@@ -65,7 +66,7 @@ public class OwlEnemy : Enemy
         }
     }
 
-    public override void UpdateDead()
+    public override void Dead()
     {
         arrow.gameObject.SetActive(false);
     }

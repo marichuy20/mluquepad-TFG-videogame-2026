@@ -7,8 +7,6 @@ public class ShortDistanceEnemy : Enemy
     public NavMeshAgent agent;
     protected float x = 0;
     protected float y = 0;
-    protected bool isCloseToPlayer = false;
-    protected float attackImpact = 0f;
     public Vector3 target = new Vector3(0f,0f,0f);
     
     public void InitShortDistanceEnemy()
@@ -75,7 +73,6 @@ public class ShortDistanceEnemy : Enemy
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            isCloseToPlayer = true;
         }
     }
 
@@ -84,16 +81,14 @@ public class ShortDistanceEnemy : Enemy
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            isCloseToPlayer = false;
         }
     }
 
     // Function implemented in Animation event when sword is swung
     protected void HarmPlayer()
     {
-        if(isCloseToPlayer && currentState == EnemyState.attack)
+        if(currentState == EnemyState.attack)
         {
-            //TODO: Check if param could be better
             player.DecreaseHealth(attackImpact);
         }
     }
@@ -103,7 +98,7 @@ public class ShortDistanceEnemy : Enemy
         agent.SetDestination(newTarget);
     }
 
-    public override void UpdateIdle()
+    public override void Idle()
     {
        if(target != new Vector3(0f,0f,0f))
        {
@@ -115,7 +110,7 @@ public class ShortDistanceEnemy : Enemy
         }
     }
 
-    public override void UpdateWalk()
+    public override void Walk()
     {
         if(this.gameObject.transform.parent.position == agent.destination)
         {
@@ -128,7 +123,7 @@ public class ShortDistanceEnemy : Enemy
         }
     }
 
-    public override void UpdateAttack()
+    public override void Attack()
     {
         if(this.gameObject.transform.parent.position != agent.destination)
         {
@@ -140,7 +135,7 @@ public class ShortDistanceEnemy : Enemy
         }
     }
 
-    public override void UpdateDead()
+    public override void Dead()
     {
         agent.enabled = false;
     }

@@ -59,7 +59,7 @@ public class HiddenCatEnemy : ShortDistanceEnemy
         this.gameObject.GetComponent<BoxCollider2D>().enabled = true;
     }
 
-    public override void UpdateHidden()
+    public override void Hidden()
     {
         // Disable the NavMeshAgent and health bar when the cat is hidden
         agent.enabled = false;
