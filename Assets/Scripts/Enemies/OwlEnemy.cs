@@ -28,7 +28,7 @@ public class OwlEnemy : Enemy
         if (collision.gameObject.CompareTag("Player"))
         {
             // Owl only throw arrows if player is not close - inside Circle collider
-            currentState = EnemyState.idle;
+            arrow.gameObject.SetActive(false);
         }
     }
 
@@ -37,7 +37,7 @@ public class OwlEnemy : Enemy
         if (collision.gameObject.CompareTag("Player"))
         {
             // Resume attack when player is more far away
-            currentState = EnemyState.attack;
+            arrow.gameObject.SetActive(true);
         }
     }
 
@@ -49,8 +49,10 @@ public class OwlEnemy : Enemy
     public override void Idle()
     {
         //Arrow attack is deactivated
-        arrow.gameObject.SetActive(false);
-        if(health <= 0)
+        if(arrow.enabled)
+        {
+            currentState = EnemyState.attack;
+        }else if(health <= 0)
         {
             currentState = EnemyState.dead;
         }
@@ -58,9 +60,10 @@ public class OwlEnemy : Enemy
 
     public override void Attack()
     {
-        //Arrow attack is resumed
-        arrow.gameObject.SetActive(true);
-        if(health <= 0)
+        if (!arrow.enabled)
+        {
+            currentState = EnemyState.idle;
+        }else if(health <= 0)
         {
             currentState = EnemyState.dead;
         }

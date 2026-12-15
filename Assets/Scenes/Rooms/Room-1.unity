@@ -457,6 +457,10 @@ PrefabInstance:
       value: GameOver
       objectReference: {fileID: 0}
     - target: {fileID: 1776416975296519462, guid: bf2765db740aa484097f722214246550, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1776416975296519462, guid: bf2765db740aa484097f722214246550, type: 3}
       propertyPath: m_TagString
       value: Game Over Canvas
       objectReference: {fileID: 0}
@@ -537,7 +541,7 @@ Transform:
   m_GameObject: {fileID: 322371811}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.2, y: -0.61, z: 0}
+  m_LocalPosition: {x: -5.4, y: -0.61, z: 0}
   m_LocalScale: {x: 8, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

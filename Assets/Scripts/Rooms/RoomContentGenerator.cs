@@ -53,6 +53,30 @@ public class RoomContentGenerator : MonoBehaviour
         // Create array with final num of boxes for the room
         roomBoxes = new GameObject[numBoxes];
 
+        // Generate enemies based enemy costs and room capacity
+        List<int> enemiesCost = new List<int>(){0};
+        // Debug.Log("ENEMY CAPACITY: "+roomDifficulty.enemyCapacity);
+        // Debug.Log("ENEMY SUM: "+enemiesCost.Sum());
+        // Debug.Log("PREFAB LENGT: "+enemiesPrefabs.Length);
+        while(enemiesCost.Sum() != roomDifficulty.enemyCapacity)
+        {
+            while(enemiesCost.Sum() < roomDifficulty.enemyCapacity)
+            {
+                int rndm = Random.Range(0,enemiesPrefabs.Length)+1;
+                //Debug.Log("RANDOM: "+rndm);
+                enemiesCost.Add(rndm);
+            }
+
+            //Create new variation if enemies sum does not fill room capacity
+            if(enemiesCost.Sum() != roomDifficulty.enemyCapacity)
+            {
+                //Debug.Log("ARRAY EMPTYS");
+                enemiesCost = new List<int>(){0};
+            }
+        }
+
+        InstantiateAllEnemies(enemiesCost);
+        
         // Generate boxes based on probability and placed them in available spawn zones
         for(int i = 0; i < numBoxes; i++)
         {
@@ -87,30 +111,6 @@ public class RoomContentGenerator : MonoBehaviour
                 Instantiate(EmptyBoxPrefab,positionsGenerator.SpawnPosition(), Quaternion.identity);
             }
         }
-
-        // Generate enemies based enemy costs and room capacity
-        List<int> enemiesCost = new List<int>(){0};
-        // Debug.Log("ENEMY CAPACITY: "+roomDifficulty.enemyCapacity);
-        // Debug.Log("ENEMY SUM: "+enemiesCost.Sum());
-        // Debug.Log("PREFAB LENGT: "+enemiesPrefabs.Length);
-        while(enemiesCost.Sum() != roomDifficulty.enemyCapacity)
-        {
-            while(enemiesCost.Sum() < roomDifficulty.enemyCapacity)
-            {
-                int rndm = Random.Range(0,enemiesPrefabs.Length)+1;
-                //Debug.Log("RANDOM: "+rndm);
-                enemiesCost.Add(rndm);
-            }
-
-            //Create new variation if enemies sum does not fill room capacity
-            if(enemiesCost.Sum() != roomDifficulty.enemyCapacity)
-            {
-                //Debug.Log("ARRAY EMPTYS");
-                enemiesCost = new List<int>(){0};
-            }
-        }
-
-        InstantiateAllEnemies(enemiesCost);
     }
 
     //Enemies are instantiated based on priority, in the order of prefab array

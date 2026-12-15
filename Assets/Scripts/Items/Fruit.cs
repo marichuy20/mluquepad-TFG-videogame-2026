@@ -12,7 +12,7 @@ public class Fruit : MonoBehaviour
             healthBoost = 10f;
         }else if(this.gameObject.tag == "Watermelon")
         {
-            healthBoost = 20f;
+            healthBoost = 30f;
         }
         
     }
