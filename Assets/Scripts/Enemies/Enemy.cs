@@ -12,7 +12,7 @@ public enum EnemyState
 public class Enemy : MonoBehaviour
 {
     protected float health = 100f;
-    protected Player player;
+    public Player player;
     protected Animator enemyAnimator;
     public EnemyState currentState;
     public UnityEngine.UI.Image fillBar;

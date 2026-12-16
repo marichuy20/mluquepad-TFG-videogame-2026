@@ -13,6 +13,11 @@ public enum PlayerState
 //TODO: Create caracter class and add dead(), health, animator...
 public class Player : MonoBehaviour
 {
+    // Stores the current singleton instance
+    private static Player instance;
+
+    // Read-only public access
+    public static Player Instance => instance;
     public PlayerState currentState;
     private float speed = 3f;
     private float maxHealth = 100f;
@@ -27,16 +32,26 @@ public class Player : MonoBehaviour
     public bool isAttackedByFront = false;
     public bool isAttackedByBehind = false;
 
+    void Awake()
+    {
+        // Does another instance already exist?
+        if(instance && instance != this)
+        {
+            // Destroy myself
+            Destroy(this.gameObject.transform.parent.gameObject);
+            return;
+        }
+
+        // Otherwise store my reference and make me DontDestroyOnLoad
+        instance = this;
+        DontDestroyOnLoad(this.gameObject.transform.parent.gameObject);
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        gameOverMessage = GameObject.FindGameObjectWithTag("Game Over Canvas");
-        DontDestroyOnLoad(GameObject.FindGameObjectWithTag("PlayerGameObject"));
-        DontDestroyOnLoad(gameOverMessage);
+        ResetPlayer();
         currentState = PlayerState.idle;
-        health = maxHealth;
-        gameOverMessage = GameObject.FindGameObjectWithTag("Game Over Canvas");
-        gameOverMessage.SetActive(false);
         rb = GetComponent<Rigidbody2D>();
         mainHeroAnimator = GetComponent<Animator>();
     }
@@ -71,7 +86,8 @@ public class Player : MonoBehaviour
 
             //Final state: Dead event is played as Animation event
             case PlayerState.dead:
-            return;
+            Dead();
+            break;
         }
     }
 
@@ -110,6 +126,14 @@ public class Player : MonoBehaviour
         }else if(health <= 0f)
         {
             currentState = PlayerState.dead;
+        }
+    }
+
+    private void Dead()
+    {
+        if(health == maxHealth)
+        {
+            currentState = PlayerState.idle;
         }
     }
 
@@ -226,11 +250,10 @@ public class Player : MonoBehaviour
     }
 
     //Function call in an Animation event
-    public void Die()
+    public void ShowGameOverMessage()
     {
         if(currentState == PlayerState.dead && !gameOverMessage.gameObject.activeSelf)
         {
-            //Destroy(this.gameObject);
             gameOverMessage.SetActive(true);
         }
     }
@@ -259,4 +282,18 @@ public class Player : MonoBehaviour
     {
         return health;
     } 
+
+    public void ResetPlayer()
+    {
+        this.gameObject.transform.parent.gameObject.SetActive(true);
+        health = maxHealth;
+        gameOverMessage.SetActive(false);
+        isAttackedByBehind = false;
+        isAttackedByFront = false;
+    }
+
+    public void TurnOff()
+    {
+        this.gameObject.transform.parent.gameObject.SetActive(false);
+    }
 }

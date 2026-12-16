@@ -450,7 +450,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1829822040}
     m_Modifications:
     - target: {fileID: 1776416975296519462, guid: bf2765db740aa484097f722214246550, type: 3}
       propertyPath: m_Name
@@ -482,15 +482,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5582110680842375978, guid: bf2765db740aa484097f722214246550, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 5582110680842375978, guid: bf2765db740aa484097f722214246550, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 5582110680842375978, guid: bf2765db740aa484097f722214246550, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 5582110680842375978, guid: bf2765db740aa484097f722214246550, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -561,7 +561,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   currentState: 0
   mainHeroAnimator: {fileID: 0}
-  gameOverMessage: {fileID: 0}
+  gameOverMessage: {fileID: 816749551}
   heartsFills:
   - {fileID: 405295309}
   - {fileID: 543296322}
@@ -1257,6 +1257,16 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
+--- !u!1 &816749551 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1776416975296519462, guid: bf2765db740aa484097f722214246550, type: 3}
+  m_PrefabInstance: {fileID: 286489125}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &816749552 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5582110680842375978, guid: bf2765db740aa484097f722214246550, type: 3}
+  m_PrefabInstance: {fileID: 286489125}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1018075632
 GameObject:
   m_ObjectHideFlags: 0
@@ -1695,6 +1705,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 816749552}
   - {fileID: 322371812}
   - {fileID: 1229164351}
   m_Father: {fileID: 0}
@@ -2174,7 +2185,6 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 286489125}
   - {fileID: 1829822040}
   - {fileID: 2100493145}
   - {fileID: 6824961559326962894}

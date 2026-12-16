@@ -40,16 +40,13 @@ public class Buttons : MonoBehaviour
     {
         //TODO: How to handle the Don't destroy On load elements
         //TODO: Fix GAME OVER Canvas button when being in room != 1
+        GameObject.FindGameObjectWithTag("Player").GetComponent<Player>().TurnOff();
         SceneManager.LoadScene(0);
     }
 
     public void Restart()
     {
-        Debug.Log("Game restart");
         SceneManager.LoadScene(1); //Room-1
-        //TODO:
-        //Restart condition: Bunny recovers health, but its taken to the
-        //first room and all the progress is erased
-        //Question: is the map new or a new map is generated?
+        GameObject.FindGameObjectWithTag("Player").GetComponent<Player>().ResetPlayer();
     }
 }

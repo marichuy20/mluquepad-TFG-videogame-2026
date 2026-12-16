@@ -10,7 +10,7 @@ public class OwlEnemy : Enemy
     {
         base.Init();
         //Initial state
-        currentState = EnemyState.attack;
+        currentState = EnemyState.idle;
         attackImpact = 0.5f;
         arrow = GetComponentInChildren<Arrow>();
     }
@@ -49,7 +49,7 @@ public class OwlEnemy : Enemy
     public override void Idle()
     {
         //Arrow attack is deactivated
-        if(arrow.enabled)
+        if(arrow.isActiveAndEnabled)
         {
             currentState = EnemyState.attack;
         }else if(health <= 0)
@@ -60,7 +60,7 @@ public class OwlEnemy : Enemy
 
     public override void Attack()
     {
-        if (!arrow.enabled)
+        if (!arrow.isActiveAndEnabled)
         {
             currentState = EnemyState.idle;
         }else if(health <= 0)
