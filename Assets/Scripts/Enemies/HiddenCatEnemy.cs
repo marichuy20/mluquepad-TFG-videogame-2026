@@ -37,16 +37,6 @@ public class HiddenCatEnemy : ShortDistanceEnemy
         }
     }
 
-    // //TODO: Cat can only receive impact when is shown
-    // void OnCollisionEnter2D(Collision2D collision)
-    // {
-    //     if (collision.gameObject.CompareTag("Player"))
-    //     {
-    //         //Cat changes state when player gets closer
-    //         currentState = EnemyState.idle;
-    //     }
-    // }
-
     private void ShowCat()
     {
         if(currentState == EnemyState.idle)
@@ -56,8 +46,24 @@ public class HiddenCatEnemy : ShortDistanceEnemy
             this.gameObject.GetComponent<Animator>().enabled = true;
             // Set up cat out of the box after 1.5 seconds to 
             // allow the peeking animation to play before the cat is fully revealed
-            Invoke(nameof(SetUpCat),1.5f);
+            Invoke(nameof(SetUpCat),0.5f);
         }
+    }
+
+    public override void Hidden()
+    {
+        // Disable the NavMeshAgent and health bar when the cat is hidden
+        agent.enabled = false;
+        fillBar.transform.parent.gameObject.SetActive(false);
+        // Circle Collider is used to detect the player when the cat is hidden, 
+        // while Box Collider is used when the cat is revealed
+        //Polygon collider is the bottom of the box
+        this.gameObject.GetComponent<CircleCollider2D>().enabled = true;
+        this.gameObject.GetComponent<BoxCollider2D>().enabled = false;
+        this.gameObject.GetComponent<PolygonCollider2D>().enabled = true;
+        // Disable animator to only show static box
+        enemyAnimator.SetBool("isHidden", currentState==EnemyState.hidden);
+        this.gameObject.GetComponent<Animator>().enabled = false;
     }
 
     private void SetUpCat()
@@ -70,18 +76,12 @@ public class HiddenCatEnemy : ShortDistanceEnemy
         this.gameObject.GetComponent<PolygonCollider2D>().enabled = false;
     }
 
-    public override void Hidden()
+    //Only allow to receive attack when the cat is not hidden anymore
+    public override void DecreaseHealth(float impact)
     {
-        // Disable the NavMeshAgent and health bar when the cat is hidden
-        agent.enabled = false;
-        fillBar.transform.parent.gameObject.SetActive(false);
-        // Circle Collider is used to detect the player when the cat is hidden, 
-        // while Box Collider is used when the cat is revealed
-        this.gameObject.GetComponent<CircleCollider2D>().enabled = true;
-        this.gameObject.GetComponent<BoxCollider2D>().enabled = false;
-        this.gameObject.GetComponent<PolygonCollider2D>().enabled = true;
-        // Disable animator to only show static box
-        enemyAnimator.SetBool("isHidden", currentState==EnemyState.hidden);
-        this.gameObject.GetComponent<Animator>().enabled = false;
+        if(currentState != EnemyState.hidden)
+        {
+            base.DecreaseHealth(impact);   
+        }
     }
 }

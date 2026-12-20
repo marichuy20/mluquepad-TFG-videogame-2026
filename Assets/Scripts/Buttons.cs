@@ -3,17 +3,6 @@ using UnityEngine.SceneManagement;
 
 public class Buttons : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {   
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     public void Pause(GameObject pauseScreen)
     {
         if(Time.timeScale == 1f)
@@ -38,9 +27,8 @@ public class Buttons : MonoBehaviour
 
     public void GoToMainMenu()
     {
-        //TODO: How to handle the Don't destroy On load elements
-        GameObject.FindGameObjectWithTag("Player").GetComponent<Player>().TurnOff();
         SceneManager.LoadScene(0);
+        Destroy(GameObject.FindGameObjectWithTag("PlayerGameObject"));
     }
 
     public void Restart()

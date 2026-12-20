@@ -112,7 +112,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    public void DecreaseHealth(float impact)
+    public virtual void DecreaseHealth(float impact)
     {
         if(health >=0)
         {

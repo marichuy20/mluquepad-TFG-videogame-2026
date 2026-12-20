@@ -11,9 +11,7 @@ public class RoomContentGenerator : MonoBehaviour
     public GameObject EmptyBoxPrefab;
     public GameObject AppleBoxPrefab;
     public GameObject WatermelonBoxPrefab;
-    private int[] enemiesCost;
     private GameObject[] roomBoxes;
-    private List<GameObject> roomEnemies;
     private int numBoxes = 0;
     private PositionsGenerator positionsGenerator;
     private GameObject[] enemiesPrefabs;

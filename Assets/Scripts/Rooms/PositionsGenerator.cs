@@ -14,11 +14,10 @@ public class PositionsGenerator
     public PositionsGenerator(Tilemap floor)
     {
         this.floor = floor;
-        floor.CompressBounds();
         // Get floor x size and y size, with 0.2 gap
-        xSpread = Mathf.Floor((-floor.CellToWorld(floor.cellBounds.min).x))-0.2f;
-        ySpread = Mathf.Floor((-floor.CellToWorld(floor.cellBounds.min).y))-0.2f;
-        Debug.Log("TILEMAP FLOOR BOUND: "+(xSpread)+", "+(ySpread));
+        floor.CompressBounds();
+        xSpread = Mathf.Floor(-floor.CellToWorld(floor.cellBounds.min).x)-0.2f;
+        ySpread = Mathf.Floor(-floor.CellToWorld(floor.cellBounds.min).y)-0.2f;
         // TODO: Check if positions are being added correctly
         positionsInventory = new List<Vector3>();
         spawnZonesX = new List<float>();

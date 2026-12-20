@@ -10,7 +10,7 @@ public enum PlayerState
     attack,
     dead
 }
-//TODO: Create caracter class and add dead(), health, animator...
+
 public class Player : MonoBehaviour
 {
     // Stores the current singleton instance
