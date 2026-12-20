@@ -516,8 +516,7 @@ GameObject:
   - component: {fileID: 322371814}
   - component: {fileID: 322371820}
   - component: {fileID: 322371819}
-  - component: {fileID: 322371822}
-  - component: {fileID: 322371823}
+  - component: {fileID: 322371821}
   m_Layer: 6
   m_Name: Bunny
   m_TagString: Player
@@ -773,7 +772,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.08497305, y: -0.002397783}
+  m_Offset: {x: 0.07492234, y: -0.002397783}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -783,7 +782,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.065158516, y: 0.2004316}
+  m_Size: {x: 0.07951668, y: 0.2004316}
   m_EdgeRadius: 0
 --- !u!50 &322371820
 Rigidbody2D:
@@ -808,18 +807,18 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 1
+  m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 1
+  m_CollisionDetection: 0
   m_Constraints: 4
---- !u!60 &322371822
+--- !u!60 &322371821
 PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 322371811}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -858,62 +857,15 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.057022393, y: 0.09289115}
-      - {x: 0.03715235, y: 0.102443226}
-      - {x: -0.012855262, y: 0.11073624}
-      - {x: -0.031805992, y: 0.10751296}
-      - {x: -0.054047853, y: 0.098176554}
-      - {x: -0.055426, y: 0.09161792}
-      - {x: -0.07062394, y: 0.07264821}
-      - {x: -0.060349494, y: -0.10170521}
-      - {x: -0.02711147, y: -0.10271212}
-      - {x: -0.01031518, y: -0.103463694}
-      - {x: 0.031385243, y: -0.10063575}
-      - {x: 0.046743557, y: -0.0193805}
-      - {x: 0.021697346, y: 0.00612697}
-      - {x: 0.028290011, y: 0.008116543}
-      - {x: 0.054693043, y: -0.021424957}
-      - {x: 0.062179446, y: 0.009804651}
-      - {x: 0.057279855, y: 0.06536199}
-      - {x: 0.04542598, y: 0.0796527}
-      - {x: 0.05268059, y: 0.08845011}
+    - - {x: -0.021149218, y: -0.09019934}
+      - {x: -0.040741503, y: -0.09053671}
+      - {x: -0.05651874, y: -0.090373546}
+      - {x: -0.056180127, y: -0.092915386}
+      - {x: -0.053881586, y: -0.101913795}
+      - {x: 0.02479485, y: -0.10029665}
+      - {x: 0.025810726, y: -0.0914098}
+      - {x: -0.0028292462, y: -0.09007691}
   m_UseDelaunayMesh: 1
---- !u!58 &322371823
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 322371811}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: -0.011371911, y: -0.064477704}
-  m_Radius: 0.026813418
 --- !u!1 &392697992
 GameObject:
   m_ObjectHideFlags: 0

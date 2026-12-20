@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3938819888390178149}
   - component: {fileID: 7268396956644153695}
   - component: {fileID: 4820169436692978948}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: AppleBox
   m_TagString: Box
   m_Icon: {fileID: 0}
@@ -60,7 +60,7 @@ SpriteRenderer:
   m_SmallMeshCulling: 1
   m_ForceMeshLod: -1
   m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 4294967295
+  m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
@@ -82,8 +82,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 1264008535
-  m_SortingLayer: 2
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6185345479313349119, guid: c9175d531b4435e439fdaad21af438fb, type: 3}
@@ -116,7 +116,7 @@ Rigidbody2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -154,11 +154,11 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.08190702}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -168,7 +168,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.21, y: 0.016285986}
+  m_Size: {x: 0.21, y: 0.18}
   m_EdgeRadius: 0
 --- !u!208 &7268396956644153695
 NavMeshObstacle:
@@ -211,7 +211,7 @@ GameObject:
   - component: {fileID: 6083360872331555929}
   - component: {fileID: 1527225585249153459}
   - component: {fileID: 3706945135474654014}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Apple
   m_TagString: Apple
   m_Icon: {fileID: 0}
