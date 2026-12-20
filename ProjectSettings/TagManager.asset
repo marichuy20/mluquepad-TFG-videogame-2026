@@ -20,10 +20,10 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Wall
   - Water
   - UI
-  - 
+  - Characters
   - 
   - 
   - 
@@ -53,11 +53,11 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Layer 1
-    uniqueID: 901981485
+  - name: Wall
+    uniqueID: 1979030631
     locked: 0
-  - name: Layer 2
-    uniqueID: 1456148977
+  - name: Characters
+    uniqueID: 1264008535
     locked: 0
   m_RenderingLayers:
   - Default

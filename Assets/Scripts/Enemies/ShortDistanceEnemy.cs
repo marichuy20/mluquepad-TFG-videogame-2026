@@ -27,11 +27,11 @@ public class ShortDistanceEnemy : Enemy
         {
             if (!player.isAttackedByFront && target == new Vector3(0f,0f,0f))
             {
-                target = new Vector3(1.0f, 0, 0);
+                target = new Vector3(0.8f, 0, 0);
                 player.isAttackedByFront = true;
             }else if(!player.isAttackedByBehind && target == new Vector3(0f,0f,0f))
             {
-                target = new Vector3(-1.0f, 0, 0);
+                target = new Vector3(-0.8f, 0, 0);
                 player.isAttackedByBehind = true;
             }
 
@@ -48,10 +48,10 @@ public class ShortDistanceEnemy : Enemy
         enemyAnimator.SetBool("isDead", currentState == EnemyState.dead);
         enemyAnimator.SetBool("isAttacking", currentState == EnemyState.attack);
         FlipSprite();
+        FlipAttackingSprite();
     }
 
     //Flip animation sprite based on character walking direction
-    //TODO: Improve character facing player when attacking
     protected void FlipSprite()
     {
         //Is moving left
@@ -143,10 +143,10 @@ public class ShortDistanceEnemy : Enemy
     //Update player zone when enemy is defeated
     private void UpdatePlayerAvailableAttackZones()
     {
-        if(target == new Vector3(1.0f, 0f, 0f))
+        if(target == new Vector3(0.8f, 0f, 0f))
         {
             player.isAttackedByFront = false;
-        }else if(target == new Vector3(-1.0f, 0f, 0f))
+        }else if(target == new Vector3(-0.8f, 0f, 0f))
         {
             player.isAttackedByBehind = false;
         }

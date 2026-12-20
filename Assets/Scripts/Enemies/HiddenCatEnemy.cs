@@ -28,7 +28,7 @@ public class HiddenCatEnemy : ShortDistanceEnemy
         UpdateHealthBar();
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
@@ -36,6 +36,16 @@ public class HiddenCatEnemy : ShortDistanceEnemy
             currentState = EnemyState.idle;
         }
     }
+
+    // //TODO: Cat can only receive impact when is shown
+    // void OnCollisionEnter2D(Collision2D collision)
+    // {
+    //     if (collision.gameObject.CompareTag("Player"))
+    //     {
+    //         //Cat changes state when player gets closer
+    //         currentState = EnemyState.idle;
+    //     }
+    // }
 
     private void ShowCat()
     {
@@ -57,6 +67,7 @@ public class HiddenCatEnemy : ShortDistanceEnemy
         agent.enabled = true;
         this.gameObject.GetComponent<CircleCollider2D>().enabled = false;
         this.gameObject.GetComponent<BoxCollider2D>().enabled = true;
+        this.gameObject.GetComponent<PolygonCollider2D>().enabled = false;
     }
 
     public override void Hidden()
@@ -68,6 +79,7 @@ public class HiddenCatEnemy : ShortDistanceEnemy
         // while Box Collider is used when the cat is revealed
         this.gameObject.GetComponent<CircleCollider2D>().enabled = true;
         this.gameObject.GetComponent<BoxCollider2D>().enabled = false;
+        this.gameObject.GetComponent<PolygonCollider2D>().enabled = true;
         // Disable animator to only show static box
         enemyAnimator.SetBool("isHidden", currentState==EnemyState.hidden);
         this.gameObject.GetComponent<Animator>().enabled = false;

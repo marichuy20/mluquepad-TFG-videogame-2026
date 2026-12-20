@@ -75,6 +75,26 @@ public class Enemy : MonoBehaviour
     {
     }
 
+    //Flip enemy attacking sprite based on players position
+    protected void FlipAttackingSprite()
+    {
+        if(currentState == EnemyState.attack)
+        {
+            //Player is positioned on the left side of the enemy
+            if(this.transform.position.x - player.transform.position.x > 0)
+            {
+                //Looks to the left
+                this.gameObject.GetComponent<SpriteRenderer>().flipX = false;
+            }
+            //Player is positioned on the right side of the enemy
+            else if(this.transform.position.x - player.transform.position.x < 0)
+            {
+                //Looks to the right
+                this.gameObject.GetComponent<SpriteRenderer>().flipX = true;
+            }
+        }
+    }
+
     // Function called in Animation using Animation event
     protected void DestroyObject()
     {

@@ -9,9 +9,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5582110680842375978}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: GameOver
-  m_TagString: Untagged
+  m_TagString: Game Over Canvas
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 2208843538425499019}
   - component: {fileID: 8830932244645882075}
   - component: {fileID: 3472298966680780443}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: GameOver
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -123,7 +123,7 @@ GameObject:
   - component: {fileID: 3083142645461214778}
   - component: {fileID: 6155874084433449145}
   - component: {fileID: 5759273413873967641}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -214,7 +214,7 @@ GameObject:
   - component: {fileID: 8986628446766304230}
   - component: {fileID: 2942215077071499068}
   - component: {fileID: 1063557209317516544}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Restart?
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -350,7 +350,7 @@ GameObject:
   - component: {fileID: 1427299691847021263}
   - component: {fileID: 750199717375176984}
   - component: {fileID: 5642321637786109169}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Exit?
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -486,7 +486,7 @@ GameObject:
   - component: {fileID: 1462277274347374835}
   - component: {fileID: 6788523351217736785}
   - component: {fileID: 2173931415364306364}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}

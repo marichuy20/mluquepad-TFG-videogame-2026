@@ -351,7 +351,7 @@ GameObject:
   - component: {fileID: 269094669}
   - component: {fileID: 269094668}
   - component: {fileID: 269094667}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hearts
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -456,14 +456,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameOver
       objectReference: {fileID: 0}
-    - target: {fileID: 1776416975296519462, guid: bf2765db740aa484097f722214246550, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1776416975296519462, guid: bf2765db740aa484097f722214246550, type: 3}
-      propertyPath: m_TagString
-      value: Game Over Canvas
-      objectReference: {fileID: 0}
     - target: {fileID: 5582110680842375978, guid: bf2765db740aa484097f722214246550, type: 3}
       propertyPath: m_LocalPosition.x
       value: 313
@@ -525,7 +517,8 @@ GameObject:
   - component: {fileID: 322371820}
   - component: {fileID: 322371819}
   - component: {fileID: 322371822}
-  m_Layer: 0
+  - component: {fileID: 322371823}
+  m_Layer: 6
   m_Name: Bunny
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -541,7 +534,7 @@ Transform:
   m_GameObject: {fileID: 322371811}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.4, y: -0.61, z: 0}
+  m_LocalPosition: {x: -4.68, y: -1.62, z: 0}
   m_LocalScale: {x: 8, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -709,7 +702,7 @@ SpriteRenderer:
   m_SmallMeshCulling: 1
   m_ForceMeshLod: -1
   m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
+  m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
@@ -731,8 +724,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1264008535
+  m_SortingLayer: 2
   m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 2548012116723228180, guid: f035c0900fd7c57438367af37729329a, type: 3}
@@ -780,7 +773,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.08218733, y: -0.0038155466}
+  m_Offset: {x: 0.08497305, y: -0.002397783}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -790,7 +783,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.047287747, y: 0.20219421}
+  m_Size: {x: 0.065158516, y: 0.2004316}
   m_EdgeRadius: 0
 --- !u!50 &322371820
 Rigidbody2D:
@@ -800,22 +793,22 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 322371811}
-  m_BodyType: 1
+  m_BodyType: 0
   m_Simulated: 1
-  m_UseFullKinematicContacts: 1
+  m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 1000
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4294967295
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
@@ -826,7 +819,7 @@ PolygonCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 322371811}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -865,17 +858,62 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -0.065, y: 0.11}
-      - {x: -0.074999996, y: 0.099999994}
-      - {x: -0.073078245, y: -0.0066585913}
-      - {x: -0.062051654, y: -0.08446746}
-      - {x: -0.03095889, y: -0.099999994}
-      - {x: -0.033879563, y: -0.10608523}
-      - {x: 0.035, y: -0.11}
-      - {x: 0.045639254, y: -0.05434093}
-      - {x: 0.063430965, y: 0.002170479}
-      - {x: 0.06521309, y: 0.10608524}
+    - - {x: 0.057022393, y: 0.09289115}
+      - {x: 0.03715235, y: 0.102443226}
+      - {x: -0.012855262, y: 0.11073624}
+      - {x: -0.031805992, y: 0.10751296}
+      - {x: -0.054047853, y: 0.098176554}
+      - {x: -0.055426, y: 0.09161792}
+      - {x: -0.07062394, y: 0.07264821}
+      - {x: -0.060349494, y: -0.10170521}
+      - {x: -0.02711147, y: -0.10271212}
+      - {x: -0.01031518, y: -0.103463694}
+      - {x: 0.031385243, y: -0.10063575}
+      - {x: 0.046743557, y: -0.0193805}
+      - {x: 0.021697346, y: 0.00612697}
+      - {x: 0.028290011, y: 0.008116543}
+      - {x: 0.054693043, y: -0.021424957}
+      - {x: 0.062179446, y: 0.009804651}
+      - {x: 0.057279855, y: 0.06536199}
+      - {x: 0.04542598, y: 0.0796527}
+      - {x: 0.05268059, y: 0.08845011}
   m_UseDelaunayMesh: 1
+--- !u!58 &322371823
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 322371811}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.011371911, y: -0.064477704}
+  m_Radius: 0.026813418
 --- !u!1 &392697992
 GameObject:
   m_ObjectHideFlags: 0
@@ -887,7 +925,7 @@ GameObject:
   - component: {fileID: 392697993}
   - component: {fileID: 392697995}
   - component: {fileID: 392697994}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fill
   m_TagString: HeartFill
   m_Icon: {fileID: 0}
@@ -962,7 +1000,7 @@ GameObject:
   - component: {fileID: 405295310}
   - component: {fileID: 405295312}
   - component: {fileID: 405295311}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fill
   m_TagString: HeartFill
   m_Icon: {fileID: 0}
@@ -1037,7 +1075,7 @@ GameObject:
   - component: {fileID: 543296323}
   - component: {fileID: 543296325}
   - component: {fileID: 543296324}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fill
   m_TagString: HeartFill
   m_Icon: {fileID: 0}
@@ -1112,7 +1150,7 @@ GameObject:
   - component: {fileID: 545404993}
   - component: {fileID: 545404995}
   - component: {fileID: 545404994}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Heart_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1278,7 +1316,7 @@ GameObject:
   - component: {fileID: 1018075633}
   - component: {fileID: 1018075635}
   - component: {fileID: 1018075634}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fill
   m_TagString: HeartFill
   m_Icon: {fileID: 0}
@@ -1354,7 +1392,7 @@ GameObject:
   - component: {fileID: 1229164354}
   - component: {fileID: 1229164353}
   - component: {fileID: 1229164352}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: HealthBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1456,7 +1494,7 @@ GameObject:
   - component: {fileID: 1310768008}
   - component: {fileID: 1310768010}
   - component: {fileID: 1310768009}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Heart_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1532,7 +1570,7 @@ GameObject:
   - component: {fileID: 1342255653}
   - component: {fileID: 1342255655}
   - component: {fileID: 1342255654}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Heart_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1685,7 +1723,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1829822040}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Player
   m_TagString: PlayerGameObject
   m_Icon: {fileID: 0}
@@ -1721,7 +1759,7 @@ GameObject:
   - component: {fileID: 2006573410}
   - component: {fileID: 2006573412}
   - component: {fileID: 2006573411}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Heart_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1797,7 +1835,7 @@ GameObject:
   - component: {fileID: 2012675904}
   - component: {fileID: 2012675906}
   - component: {fileID: 2012675905}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fill
   m_TagString: HeartFill
   m_Icon: {fileID: 0}
@@ -1872,7 +1910,7 @@ GameObject:
   - component: {fileID: 2095160917}
   - component: {fileID: 2095160919}
   - component: {fileID: 2095160918}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Heart_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2175,6 +2213,10 @@ PrefabInstance:
     - target: {fileID: 7234154855252703111, guid: c14ad46812499314e9ecb035525fdef8, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7709922714072385414, guid: c14ad46812499314e9ecb035525fdef8, type: 3}
+      propertyPath: m_IncludeLayers.m_Bits
+      value: 4294967295
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

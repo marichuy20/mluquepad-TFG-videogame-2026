@@ -39,7 +39,6 @@ public class Buttons : MonoBehaviour
     public void GoToMainMenu()
     {
         //TODO: How to handle the Don't destroy On load elements
-        //TODO: Fix GAME OVER Canvas button when being in room != 1
         GameObject.FindGameObjectWithTag("Player").GetComponent<Player>().TurnOff();
         SceneManager.LoadScene(0);
     }
@@ -47,6 +46,7 @@ public class Buttons : MonoBehaviour
     public void Restart()
     {
         SceneManager.LoadScene(1); //Room-1
+        //Restore health bar and canvas
         GameObject.FindGameObjectWithTag("Player").GetComponent<Player>().ResetPlayer();
     }
 }
