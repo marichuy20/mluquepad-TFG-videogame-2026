@@ -23,7 +23,7 @@ public class PositionsGenerator
         spawnZonesX = new List<float>();
         spawnZonesY = new List<float>();
         // Generate spawn areas for boxes and hidden enemies
-        GenerateBoxSpwanAreas();
+        GenerateSpawnCoordinates();
     }
 
     //For long Distance Enemy, they will be placed close to walls and corners
@@ -31,14 +31,13 @@ public class PositionsGenerator
     public Vector3 SpawnPositionLongDistanceEnemy()
     {
         //Get corners and walls Y  values: First and last value added to spawn inventory
-        //Debug.Log("Corners: "+spawnZonesY.ToArray()[0]+ ", "+spawnZonesY.ToArray()[spawnZonesY.ToArray().Length-1]);
         float[] cornerY = {spawnZonesY.ToArray()[0],spawnZonesY.ToArray()[spawnZonesY.ToArray().Length-1]};
         //Pos1: Close to wall up and down
         Vector3 pos1 = new Vector3(spawnZonesX.ToArray()[Random.Range(0,spawnZonesX.ToArray().Length)],cornerY[Random.Range(0,cornerY.Length)],0);
         //Pos2: Close to right corners or exit
         Vector3 pos2 = new Vector3(spawnZonesX.ToArray()[0],spawnZonesY.ToArray()[Random.Range(0,spawnZonesY.ToArray().Length)],0);
         Vector3[] possiblePositions = new Vector3[]{pos1,pos2};
-        //Choose randomly between two possitions
+        //Choose randomly between these two possitions
         Vector3 itemPosition = possiblePositions[Random.Range(0,possiblePositions.Length)];
 
         //Generate new position if already taken = saved in positions inventory
@@ -51,6 +50,7 @@ public class PositionsGenerator
             itemPosition = possiblePositions[Random.Range(0,possiblePositions.Length)];
         }
 
+        //Add to inventory the returned position
         positionsInventory.Add(itemPosition);
         return itemPosition;
     }
@@ -65,15 +65,16 @@ public class PositionsGenerator
             itemPosition = new Vector3(spawnZonesX.ToArray()[Random.Range(0,spawnZonesX.ToArray().Length)],spawnZonesY[Random.Range(0,spawnZonesY.Count)],0);
         }
 
+        //Add to inventory the returned position
         positionsInventory.Add(itemPosition);
         return itemPosition;
     }
 
-    private void GenerateBoxSpwanAreas()
+    private void GenerateSpawnCoordinates()
     {
         float aux = xSpread;
         //Debug.Log("SPAWN X GENERATION");
-        // Horizontal gap bewteen spawn zones is 1.5f
+        // Horizontal gap bewteen spawn zones is 2.5f
         // These are generated until max horizontal space - 2.5 
         // to not generate spawn zone close to burrow entrace
         while(aux >= -xSpread+2.5)
@@ -83,7 +84,7 @@ public class PositionsGenerator
             aux = aux - 2.5f;
         } 
 
-        // Vertical gap bewteen spawn zones is 1.5f
+        // Vertical gap bewteen spawn zones is 2.5f
         // These are generated until max vertical space
         aux = ySpread;
         //Debug.Log("SPAWN Y GENERATION");
@@ -94,7 +95,7 @@ public class PositionsGenerator
             aux = aux - 2.5f;
         }
 
-        //Make sure the last Y coordenate is added
+        //Make sure the last Y coordenate is added all the time
         spawnZonesY.Add(-ySpread);
     }
 }

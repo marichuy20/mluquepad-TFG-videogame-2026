@@ -365,7 +365,7 @@ MonoBehaviour:
   player: {fileID: 0}
   currentState: 0
   fillBar: {fileID: 1138577742456971649}
-  attackImpact: 0
+  attackImpact: 1
   agent: {fileID: 7204441891627937694}
   target: {x: 0, y: 0, z: 0}
 --- !u!1 &3913031070393798382

@@ -21,7 +21,6 @@ public class Buttons : MonoBehaviour
     //TODO: Use these function in first scene too if possible
     public void Exit()
     {
-        Debug.Log("Game quits");
         Application.Quit();
     }
 

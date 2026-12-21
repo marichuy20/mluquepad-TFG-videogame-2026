@@ -16,7 +16,7 @@ public class Enemy : MonoBehaviour
     protected Animator enemyAnimator;
     public EnemyState currentState;
     public UnityEngine.UI.Image fillBar;
-    public float attackImpact = 0f;
+    public float attackImpact;
 
     public void Init()
     {

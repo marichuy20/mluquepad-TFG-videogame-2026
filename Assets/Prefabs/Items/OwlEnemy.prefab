@@ -271,7 +271,7 @@ MonoBehaviour:
   player: {fileID: 0}
   currentState: 0
   fillBar: {fileID: 1118958073790998189}
-  attackImpact: 0
+  attackImpact: 0.5
 --- !u!58 &7773850754029395375
 CircleCollider2D:
   m_ObjectHideFlags: 0

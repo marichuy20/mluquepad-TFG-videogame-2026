@@ -23,7 +23,7 @@ public class MainMenuBehaviour : MonoBehaviour
 
     public void Exit() {
         Application.Quit();
-        Debug.Log("El juego se cierra");
+        Debug.Log("GAME CLOSES");
     }
 
     private void Update()

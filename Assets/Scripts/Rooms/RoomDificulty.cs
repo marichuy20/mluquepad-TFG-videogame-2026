@@ -40,7 +40,7 @@ public class RoomDificulty
         probApples = Mathf.Lerp(1.0f, 1.0f, difficultyIndex);
         probWatermelons = Mathf.Lerp(0.0f, 1.0f, difficultyIndex);
 
-        //Enemy capacity for each room - it increases one quantity for each room
+        //Enemy capacity for each room - it increases two quantities for each room
         //For first room, capacity is 6 and for the rest the number is doubled
         enemyCapacity = Mathf.RoundToInt(Mathf.Lerp(6, 6+((totalRooms-1)*2), difficultyIndex));
         Debug.Log($"Difficulty Index: {difficultyIndex}, Num Enemies: {numEnemies}, Min Boxes: {minBoxes}, Max Boxes: {maxBoxes}, Prob Apples: {probApples}, Prob Watermelons: {probWatermelons}, Enemy Capacity: {enemyCapacity}");
