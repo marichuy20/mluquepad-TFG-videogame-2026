@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     private GameObject[] wolfEnemies;
     private GameObject[] owlEnemies;
     private GameObject[] catEnemies;
+    private GameObject[] enemies;
     private GameObject[] boxes;
     private GameObject key;
     private RoomDificulty roomDifficulty;
@@ -22,10 +23,10 @@ public class GameManager : MonoBehaviour
         key.SetActive(false);
         InstructionsCanvas.SetActive(false);
 
-        // Create room difficulty
+        // First, create room difficulty
         roomDifficulty = new RoomDificulty();
 
-        // Generate room content based on the difficulty settings
+        // Then, based on the room difficulty, generate room content
         roomContentGenerator = this.gameObject.GetComponent<RoomContentGenerator>();
         roomContentGenerator.InitContentGeneration(GameObject.FindGameObjectWithTag("Player"), roomDifficulty);
         
@@ -37,8 +38,8 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        EnemiesControl();
         GetCurrentEnemies();
+        EnemiesControl();
     }
 
     private void GetCurrentEnemies()
@@ -62,7 +63,7 @@ public class GameManager : MonoBehaviour
                 key.SetActive(true);
             }
 
-            //Show congratulation message in last room
+            //Show congratulation message
             CongratulationsMessage();
         }
     }
@@ -81,7 +82,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // Only shown in last room
+    // Only shown in first room and last room
     private void CongratulationsMessage()
     {
         //Show Congratulation final message only in first room
@@ -94,7 +95,7 @@ public class GameManager : MonoBehaviour
         else if(SceneManager.GetActiveScene().buildIndex == SceneManager.sceneCountInBuildSettings-2)
         {
             InstructionsCanvas.SetActive(true);
-            InstructionsCanvas.GetComponentInChildren<Text>().text = "You beat the level and freed the rabbits from this burrow. But the adventure is not over";
+            InstructionsCanvas.GetComponentInChildren<Text>().text = "Congratulations, you beat the last room!! Move to the next one to finish the adventure";
         }
     }
 }

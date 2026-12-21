@@ -2153,9 +2153,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0f85a741e87e0f40a7ab09e1cad64d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomContentGenerator
-  WolfEnemyPrefab: {fileID: 291135174196520071, guid: bbc1d9c841e48cd4c8a16aa535c26156, type: 3}
-  OwlEnemyPrefab: {fileID: 275977762051498658, guid: 2a31029b382a220439d97499187c91b4, type: 3}
-  CatEnemyPrefab: {fileID: 537866767430239309, guid: 030afb36866e98b4a93c3fea5e3d2567, type: 3}
+  owlEnemyPrefab: {fileID: 275977762051498658, guid: 2a31029b382a220439d97499187c91b4, type: 3}
+  catEnemyPrefab: {fileID: 537866767430239309, guid: 030afb36866e98b4a93c3fea5e3d2567, type: 3}
+  wolfEnemyPrefab: {fileID: 291135174196520071, guid: bbc1d9c841e48cd4c8a16aa535c26156, type: 3}
   EmptyBoxPrefab: {fileID: 1341444365075631353, guid: 75881dde97cf2b14a9b72e56eae76fa8, type: 3}
   AppleBoxPrefab: {fileID: 5859732756974455847, guid: 0f7b335e87a5a2e458a4daf0f7d35324, type: 3}
   WatermelonBoxPrefab: {fileID: 1095990612772547252, guid: f1abdacde09faf54fa1820b5e41c98cd, type: 3}

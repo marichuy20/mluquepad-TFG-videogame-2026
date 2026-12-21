@@ -13,7 +13,6 @@ public class RoomContentGenerator : MonoBehaviour
     public GameObject WatermelonBoxPrefab;
     private GameObject[] enemiesPrefabsList;
     private GameObject[] roomBoxes;
-    private int numBoxes = 0;
     private PositionsGenerator positionsGenerator;
     public Tilemap floor;
     public void InitContentGeneration(GameObject player, RoomDificulty roomDifficulty)
@@ -72,21 +71,19 @@ public class RoomContentGenerator : MonoBehaviour
             while(finalEnemiesCost.Sum() < roomDifficulty.enemyCapacity)
             {
                 int rndm = Random.Range(0,enemiesPrefabsList.Length)+1;
-                Debug.Log("RAND: "+rndm);
                 finalEnemiesCost.Add(rndm);
             }
 
             //Create new variation if enemies sum does not fill room capacity
             if(finalEnemiesCost.Sum() != roomDifficulty.enemyCapacity)
             {
-                Debug.Log("NEW LIST GENERATED");
                 finalEnemiesCost = new List<int>(){0};
             }
         }
 
         InstantiateAllEnemies(finalEnemiesCost);
         
-        // Generate boxes based on probability and placed them in available spawn zones
+        // Generate boxes based on probability and placed them in one of the available spawn zones
         for(int i = 0; i < roomBoxes.Length; i++)
         {
             if(roomDifficulty.probApples > 0f)
@@ -97,7 +94,8 @@ public class RoomContentGenerator : MonoBehaviour
                 {
                     roomBoxes[i] = AppleBoxPrefab;
                     Instantiate(AppleBoxPrefab, positionsGenerator.SpawnPosition(),Quaternion.identity);
-                    roomDifficulty.probApples -= 0.5f;
+                    //Set prob to 0 to only allow 1 Apple box for room
+                    roomDifficulty.probApples = 0f;
                 }
             }
 
@@ -109,7 +107,8 @@ public class RoomContentGenerator : MonoBehaviour
                 {
                     roomBoxes[i] = WatermelonBoxPrefab;
                     Instantiate(WatermelonBoxPrefab,positionsGenerator.SpawnPosition(),Quaternion.identity);
-                    roomDifficulty.probWatermelons -= 0.5f;
+                    //Set prob to 0 to only allow 1 Watermelo box for room
+                    roomDifficulty.probWatermelons-= 0f;
                 }
             }
 
@@ -122,7 +121,7 @@ public class RoomContentGenerator : MonoBehaviour
         }
     }
 
-    //Enemies are instantiated based on priority, in the order of prefab list
+    //Enemies are instantiated based on priority, prioritising the long distance one
     //First, all the Long Distane enemies are generated (Owl)
     //Then, the rest of the enemies are generated
     private void InstantiateAllEnemies(List<int> cost)
@@ -136,7 +135,6 @@ public class RoomContentGenerator : MonoBehaviour
                 //For our current system, Long Distance Enemy don't have Short Distance Enemy components
                 if(cost.ToArray()[i] == auxY+1 && !enemiesPrefabsList[y].GetComponentInChildren<ShortDistanceEnemy>())
                 {
-                    Debug.Log("LONG DISTANCE ENEMY CREATED");
                     Instantiate(enemiesPrefabsList[y], positionsGenerator.SpawnPositionLongDistanceEnemy(), Quaternion.identity);
                 }
             }
@@ -145,10 +143,9 @@ public class RoomContentGenerator : MonoBehaviour
         //Lastly iterate again through the list and instantiate all the Long Distance Enemies
         for(int y = 1; y < cost.ToArray().Length; y++)
         {
-            Debug.Log("REST OF ENEMIES GENERATED: "+ cost.ToArray()[y]);
-            int aux = cost.ToArray()[y]-1;
-            Debug.Log("AUX: "+aux);
             //Cost is the index in the prefab list, plus 1
+            int aux = cost.ToArray()[y]-1;
+
             if(enemiesPrefabsList[aux].GetComponentInChildren<ShortDistanceEnemy>())
             {
                 Instantiate(enemiesPrefabsList[aux], positionsGenerator.SpawnPosition(), Quaternion.identity);

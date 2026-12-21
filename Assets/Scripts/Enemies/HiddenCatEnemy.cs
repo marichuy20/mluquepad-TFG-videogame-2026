@@ -46,7 +46,7 @@ public class HiddenCatEnemy : ShortDistanceEnemy
             this.gameObject.GetComponent<Animator>().enabled = true;
             // Set up cat out of the box after 1.5 seconds to 
             // allow the peeking animation to play before the cat is fully revealed
-            Invoke(nameof(SetUpCat),0.5f);
+            Invoke(nameof(SetUpCat),0.9f);
         }
     }
 

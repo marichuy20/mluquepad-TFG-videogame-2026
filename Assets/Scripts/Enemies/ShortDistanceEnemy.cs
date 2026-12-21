@@ -140,6 +140,15 @@ public class ShortDistanceEnemy : Enemy
         agent.enabled = false;
     }
 
+    public override void DecreaseHealth(float impact)
+    {
+        //Only allow to receive attack when is not idle or walking
+        if(currentState == EnemyState.attack)
+        {
+            base.DecreaseHealth(impact);
+        }
+    }
+
     //Update player zone when enemy is defeated
     private void UpdatePlayerAvailableAttackZones()
     {
