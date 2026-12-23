@@ -51,11 +51,6 @@ public class RoomContentGenerator : MonoBehaviour
                 }
             }
         }
-
-        foreach(var enemy in enemiesPrefabsList)
-        {
-            Debug.Log("GAME OBJECT: "+ enemy);
-        }
     }
 
     private void GenerateRoomContent(RoomDificulty roomDifficulty)

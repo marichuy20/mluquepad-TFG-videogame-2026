@@ -6,9 +6,6 @@ public class RoomDificulty
     private float difficultyIndex = 0.0f;
     private int totalRooms = 0;
     private int currentRoomIndex = 0;
-    public int minEnemies = 0;
-    public int maxEnemies = 0;
-    public int numEnemies = 0;
     public int minBoxes = 0;
     public int maxBoxes = 0;
     public float probApples = 0.0f;
@@ -18,11 +15,11 @@ public class RoomDificulty
     public RoomDificulty()
     {
         // Calculate Dificulty Index and create difficulty params for current room
-        DifficultyIndex();
+        CalculateDifficultyIndex();
         SetDifficulty();
     }
 
-    private void DifficultyIndex()
+    private void CalculateDifficultyIndex()
     {
         totalRooms = SceneManager.sceneCountInBuildSettings - 2; //Not counting Intro scene and Final scene
         currentRoomIndex = SceneManager.GetActiveScene().buildIndex;
@@ -43,6 +40,6 @@ public class RoomDificulty
         //Enemy capacity for each room - it increases two quantities for each room
         //For first room, capacity is 6 and for the rest the number is doubled
         enemyCapacity = Mathf.RoundToInt(Mathf.Lerp(6, 6+((totalRooms-1)*2), difficultyIndex));
-        Debug.Log($"Difficulty Index: {difficultyIndex}, Num Enemies: {numEnemies}, Min Boxes: {minBoxes}, Max Boxes: {maxBoxes}, Prob Apples: {probApples}, Prob Watermelons: {probWatermelons}, Enemy Capacity: {enemyCapacity}");
+        Debug.Log($"Difficulty Index: {difficultyIndex}, Min Boxes: {minBoxes}, Max Boxes: {maxBoxes}, Prob Apples: {probApples}, Prob Watermelons: {probWatermelons}, Enemy Capacity: {enemyCapacity}");
     }
 }

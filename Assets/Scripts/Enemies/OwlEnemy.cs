@@ -42,25 +42,6 @@ public class OwlEnemy : Enemy
         }
     }
 
-
-    // void OnCollisionEnter2D(Collision2D collision)
-    // {
-    //     if (collision.gameObject.CompareTag("Player"))
-    //     {
-    //         // Owl only throw arrows if player is not close - inside Circle collider
-    //         arrow.gameObject.SetActive(false);
-    //     }
-    // }
-
-    // void OnCollisionExit2D(Collision2D collision)
-    // {
-    //     if (collision.gameObject.CompareTag("Player"))
-    //     {
-    //         // Resume attack when player is more far away
-    //         arrow.gameObject.SetActive(true);
-    //     }
-    // }
-
     protected void UpdateAnimation()
     {
         enemyAnimator.SetBool("isDead", currentState == EnemyState.dead);

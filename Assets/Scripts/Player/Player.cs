@@ -1,11 +1,9 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public enum PlayerState
 {
     idle,
-    hidden,
     walk,
     attack,
     dead
@@ -13,10 +11,7 @@ public enum PlayerState
 
 public class Player : MonoBehaviour
 {
-    // Stores the current singleton instance
     private static Player instance;
-
-    // Read-only public access
     public static Player Instance => instance;
     public PlayerState currentState;
     private float speed = 3f;
@@ -290,10 +285,5 @@ public class Player : MonoBehaviour
         gameOverMessage.SetActive(false);
         isAttackedByBehind = false;
         isAttackedByFront = false;
-    }
-
-    public void TurnOff()
-    {
-        this.gameObject.transform.parent.gameObject.SetActive(false);
     }
 }

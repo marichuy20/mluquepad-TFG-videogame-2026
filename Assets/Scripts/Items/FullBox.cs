@@ -2,26 +2,22 @@ using UnityEngine;
 
 public class FullBox : Box
 {
-    private GameObject fruit;
+    private Fruit fruit;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        fruit = this.gameObject.transform.GetChild(0).gameObject;
-        fruit.SetActive(false);
+        fruit = this.gameObject.transform.GetChild(0).gameObject.GetComponent<Fruit>();
+        fruit.gameObject.SetActive(false);
     }
 
     // Update is called once per frame
     void Update()
     {
-        //Player is attacking
-        if (Input.GetKeyDown(KeyCode.Z))
-        {
-            UpdateDamage();
-        }
+        UpdateDamage(); 
 
         if(damage <= 0)
         {
-            fruit.SetActive(true);
+            fruit.gameObject.SetActive(true);
             transform.DetachChildren();
             Destroy(this.gameObject);
         }

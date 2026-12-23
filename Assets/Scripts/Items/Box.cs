@@ -3,7 +3,7 @@ using UnityEngine;
 public class Box : MonoBehaviour
 {
     protected float damage = 5f;
-    protected bool playerIsAttacking;
+    protected bool playerIsClose;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -13,11 +13,7 @@ public class Box : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //Player is attacking
-        if (Input.GetKeyDown(KeyCode.Z))
-        {
-            UpdateDamage();
-        }
+        UpdateDamage();
 
         if(damage <= 0)
         {
@@ -25,12 +21,11 @@ public class Box : MonoBehaviour
         }
     }
 
-    //TODO: Check box colliders to only allow hit from the sides
     void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            playerIsAttacking = true;
+            playerIsClose = true;
         }
     }
 
@@ -38,13 +33,13 @@ public class Box : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            playerIsAttacking = false;
+            playerIsClose = false;
         }
     }
 
     protected void UpdateDamage()
     {
-        if(playerIsAttacking)
+        if(playerIsClose && GameObject.FindGameObjectWithTag("Player").GetComponent<Player>().currentState == PlayerState.attack)
         {
             if(damage >= 0f)
             {

@@ -8,7 +8,6 @@ public class GameManager : MonoBehaviour
     private GameObject[] wolfEnemies;
     private GameObject[] owlEnemies;
     private GameObject[] catEnemies;
-    private GameObject[] enemies;
     private GameObject[] boxes;
     private GameObject key;
     private RoomDificulty roomDifficulty;
