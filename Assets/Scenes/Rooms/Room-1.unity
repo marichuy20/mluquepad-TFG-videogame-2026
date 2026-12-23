@@ -456,6 +456,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameOver
       objectReference: {fileID: 0}
+    - target: {fileID: 1776416975296519462, guid: bf2765db740aa484097f722214246550, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5582110680842375978, guid: bf2765db740aa484097f722214246550, type: 3}
       propertyPath: m_LocalPosition.x
       value: 313
@@ -496,6 +500,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8040196892354776018, guid: bf2765db740aa484097f722214246550, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 300
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -533,7 +541,7 @@ Transform:
   m_GameObject: {fileID: 322371811}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.68, y: -1.62, z: 0}
+  m_LocalPosition: {x: -8.47, y: -0.53, z: 0}
   m_LocalScale: {x: 8, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -552,6 +560,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   currentState: 0
+  health: 100
   mainHeroAnimator: {fileID: 0}
   gameOverMessage: {fileID: 816749551}
   heartsFills:
@@ -2155,6 +2164,10 @@ PrefabInstance:
       objectReference: {fileID: 9245163}
     - target: {fileID: 7234154855252703111, guid: c14ad46812499314e9ecb035525fdef8, type: 3}
       propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392936048066823951, guid: c14ad46812499314e9ecb035525fdef8, type: 3}
+      propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []

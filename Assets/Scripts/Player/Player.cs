@@ -16,7 +16,7 @@ public class Player : MonoBehaviour
     public PlayerState currentState;
     private float speed = 3f;
     private float maxHealth = 100f;
-    private float health = 100f;
+    public float health = 100f;
     private Enemy closerEnemy = null;
     private Rigidbody2D rb;
     private Vector2 movement;
