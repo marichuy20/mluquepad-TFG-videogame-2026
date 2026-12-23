@@ -1,4 +1,4 @@
 To run game:
 
 - Go to exe folder
-- Click "roguelike-2026" application
+- Click "roguelike-2026" Unity app
